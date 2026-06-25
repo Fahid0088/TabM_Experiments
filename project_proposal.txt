@@ -1,0 +1,336 @@
+===== PAGE 1 =====
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+National University of Computer and 
+Emerging Sciences, Islamabad 
+ 
+FAST School of Computing 
+ 
+Computer Networks 
+Comparison and Analysis of Activation Functions for Tabular 
+Classification Deep Learning Models  
+ 
+Fahid Imran          (23i-0061) 
+Ahmad Hassan     (23i-0059) 
+Abdullah Qadri      (23i-0089) 
+ 
+Bachelors of Artificial Intelligence 
+Date: 19 April, 2026 
+Supervisor: Mr. Mohsin Khan  
+Co-Supervisor: Ms. Palwasha Zahid  
+ 
+
+
+===== PAGE 2 =====
+RESEARCH PROPOSAL 
+Comparison and Analysis of Activation Functions for Tabular Classification Deep Learning Models  
+Abstract 
+Tabular Data format is very popular in machine learning and Deep Learning , many real-world 
+datasets exist in tabular form including medical, finance and marketing fields  [2]. Despite 
+having many advanced models, the results of deep learning models still depend on 
+architectural design of models  [3]. The choice of activation function not just has very high 
+influence on training and testing results of models but also on efficiency of models. Our 
+research is to analyze more than 10 activation functions for more than 10 datasets on a very 
+resent variant of MLP (Multilayer Perceptron) which is TabM [1]. Our work mainly focuses on 
+binary classification and multiclass classification datasets including Adult Income, Bank 
+Marketing, Credit Card Default, and some other famous datasets used in supervised learning. 
+We will compare model for all datasets using most popular activation functions of ANN, 
+including GELU, Swish, Mish, ELU, ReLU, Sigmoid, Tanh, Leaky ReLU, tanh -ReLU, ELiSH 
+and SELU. We will use same settings of hardware for all comparisons, and compare all 
+activation functions results using evaluation measures including accuracy, recall, precision, 
+f1score, ROC -AUC and training time. The expected results are finding which activation is 
+computationally less expensive as well as give high accuracy and f1-score.  
+1. INTRODUCTION 
+Many deep learning models are designed spatially for tabular data. Tabular data is the 
+backbone of machine learning [2] and deep learning. It includes predicting house prices, salary 
+estimation, player next move in games and sentiment analysis. Advanced methods like 
+XGBoost, LightGBM and CatBoost are very popular models used for tabular data due to their 
+performance [2]. Latest models are based on deep learning approaches like multilayer 
+perceptron, recurrent neural networks, convolutional neural network and transformers.  
+All these advanced methods are using only a few popular activation functions. Most of them 
+only test their models on well know and popular activation functions like ReLU, GeLU and 
+Swish [3]. Activation function plays very vital role in gradient based learnings to learn complex 
+patterns of data  [2]. In real world data is not linear and exist with more complex patterns, 
+therefore, we need activation functions to learn more non-linear structure of data for complex 
+problems. Most models do not experiment different activation function. 
+Recent advanced version of MLP, TabM [1] is a parameter efficient ensemble model, instead 
+of using separate models for ensemble results they used a single MLP, but they design it to 
+
+===== PAGE 3 =====
+give more than one prediction and then it averages the results. Other ensemble techniques 
+use separate models but TabM uses only one MLP as backbone with inbuilt ensemble 
+technique. It is less complex than other ensemble techniques. 
+This research is based on comparing TabM model on 10 different datasets and for 10 different 
+activation functions. Latest research is mostly on introducing new models and using hybrid 
+approaches [4][5], but they are not analyzing different activation functions for their models. So, 
+our research will fill this gap to compare TabM model on different activation functions.  We will 
+use same hardware setting to compare different combinations of different dat asets and 
+activation functions. We will use same evaluation measures for all comparisons including 
+accuracy, f1-score, recall, precision, confusion matrix and ROC-AUC.    
+We expect this research will contribute in both academic and technical field. In academi a for 
+researchers, it will be beneficial to know which activation function is better for which type of 
+model and data. Technically we will try combination of different activation functions also to test 
+results.  
+2. PROBLEM SATEMENT 
+The problem is simple, many deep learning models are not yet tested for different activation 
+functions including TabM  [1][3], so we choose this model to check its results for different 
+activation functions and on different tabular datasets. This study will make it crystal clear which 
+activation function is better for TabM for producing better accuracy, for better performance and 
+less training time, which activation give highest recall for TabM model and which give f1-score 
+more than all other activations. Moreover, our idea is to use combination of different activation 
+function to check how they generalize results of model. Which activation causes overfitting and 
+which causes underfitting for TabM model. One additional problem is to train TabM model on 
+local laptop machine with lower power GPU RTX 4050. 
+3. OBJECTIVES 
+3.1. Our first priority is to evaluate performance and accuracy of TabM using 10 different 
+activation functions and their combinations.  
+3.2. Analysis of results produced after using different activation functions using accuracy, 
+recall, precision, f1-score and ROC-AUC evaluation measures. 
+3.3. To find out which activation function causes overfitting and which causes underfitting. 
+3.4. To identify better architectural non -linearity which enhance performance for tabular 
+datasets.  
+
+===== PAGE 4 =====
+4. RESEARCH QUESTION 
+Which activation function is better with respect to accuracy, f1 -score and performance for 
+tabular data in TabM model? 
+Do combination of different activation function used in TabM increases the accuracy and 
+performance of model? 
+5. DATASET DESCRIPTION 
+We will use 10 different tabular datasets for training. All these datasets are for classification 
+field of supervised learning and are publicly available. 
+Datasets 
+Number of 
+Records 
+Classification 
+Type 
+Number of 
+Features 
+Otto Group Product 
+Classification [11] 
+60,000 Multiclass 93 
+Home Credit Default 
+Risk [15] 
+100,000 Binary 120 
+Santander Customer 
+Transaction [16] 
+200,000 Binary 200 
+Give Me Some Credit [9] 150,000 Binary 10 
+Credit Card Default [10] 30,000 Binary 23 
+Bank Marketing [17] 45,000 Binary 16 
+Adult Income [8] 48,000 Binary 15 
+Iris [12] 150 Multiclass 4 
+Wine Quality [13] 6,000 Binary 11 
+Breast Cancer 
+Wisconsin [14] 
+569 Binary 30 
+
+===== PAGE 5 =====
+ 
+6. METHODOLOGY 
+6.1. Preprocessing 
+• Identify missing values and fill or remove them. 
+• Use one hot encoding for target column. 
+• Using standard scalar for feature normalization. 
+• Removing outliers if exists. 
+6.2. Baseline Model 
+• Complete implementation of baseline model architecture TabM from scratch. 
+6.3. Division of Datasets 
+• We will use stratified test train split to make model generalizable. 
+• We will try different seed values to experiment how it will affect the results. 
+6.4. Visualization 
+• We will visualize following things: 
+• ROC curves 
+• Confusion Matrix 
+• Training time Line Chart  
+• Line Chart Activation Function vs Accuracy, Recall, Precision  
+• Table which shows datasets in rows and activation functions in columns and contain 
+results of all combinations. 
+6.5. Activation Functions  
+6.5.1. GELU 
+GELU(x)  =  0.5𝑥(1 + tanh [√2
+𝜋 (𝑥 + 0.044715𝑥3)]) 
+
+===== PAGE 6 =====
+ 
+6.5.2. Swish 
+𝑆𝑤𝑖𝑠ℎ(𝑥) = 𝑥
+1 + 𝑒−x 
+ 
+6.5.3. Mish 
+Mish(x)  =  x tanh(ln(1 +  ex) ) 
+
+
+===== PAGE 7 =====
+ 
+6.5.4. ELU 
+𝐸𝐿𝑈(𝑥) = { 𝑥       𝑥 > 0
+1.0(𝑒𝑥 − 1)   𝑥 ≤ 0 
+ 
+ 
+6.5.5. ReLU 
+𝑅𝑒𝐿𝑈(𝑥) = max (0, 𝑥) 
+
+
+===== PAGE 8 =====
+ 
+6.5.6. Sigmoid 
+𝜎(𝑥) = 1
+1 + 𝑒−𝑥 
+   
+6.5.7. Tanh 
+tanh(x) = ex − e−x
+ex + e−x 
+
+
+===== PAGE 9 =====
+   
+6.5.8. Leaky ReLU 
+Leaky-ReLU(x)  =  {0.01x              if x <  0
+x                      if x ≥  0 
+ 
+6.5.9. tanh-ReLU 
+tanh-ReLU(x)  =  {
+ex − e−x
+ex + e−x  if x <  0
+x                if x ≥  0
+ 
+
+
+===== PAGE 10 =====
+ 
+6.5.10. ELiSH 
+ELiSH(x)  =  {
+ex − 1
+1 + e−x        if x <  0
+x
+1 + e−x        if x ≥  0
+ 
+ 
+6.5.11. SELU 
+SELU(x) = {1.0507 𝑥                                                 𝑥 > 0
+1.0507(1.6733ex  − 1.6733)           𝑥 ≤ 0 
+
+
+===== PAGE 11 =====
+ 
+ 
+7. TOOLs and TECHNOLOGIES 
+7.1. Python Language 
+7.2. Jupiter Notebook  
+7.3. Pandas, NumPy 
+7.4. Scikit-Learn 
+7.5. Matplotlib, Seaborn 
+7.6. PyTorch 
+8. HARDWARE SPECIFICATIONS 
+CPU Model i7-13650HX 
+Cores 6 Performance + 8 Efficient Cores 
+Threads 20  
+RAM DDR 5 
+GPU RTX 4050 
+ 
+
+
+===== PAGE 12 =====
+9. EXPECTED OUTCOMES 
+9.1. All variants of TabM trained using 10 different activation functions. 
+9.2. Comparison table of 10 activation functions for 10 datasets. 
+9.3. Analysis and declaration of one activation function winner for TabM. 
+9.4. IEEE format conference paper, which shows all results and analysis of all activation 
+functions for TabM model. 
+9.5. Visual graphs and charts to understand comparative results easily. 
+10. EVALUATION METRICS 
+10.1. Confusion Matrix 
+Actual 
+Predicted 
+ Positive Negative 
+Positive TP FN 
+Negative FP TN 
+ 
+10.2. Accuracy 
+𝐴𝑐𝑐 = 𝑇𝑃 + 𝑇𝑁
+𝑇𝑃 + 𝑇𝑁 + 𝐹𝑃 + 𝐹𝑁 
+10.3. Precision 
+𝑃𝑟𝑒𝑐𝑖𝑠𝑖𝑜𝑛 = 𝑇𝑃
+𝑇𝑃 + 𝐹𝑃 
+10.4. Recall 
+𝑅𝑒𝑐𝑎𝑙𝑙 = 𝑇𝑃
+𝑇𝑃 + 𝐹𝑁 
+10.5. F1-Score 
+𝐹1𝑠𝑐𝑜𝑟𝑒 = 2 × 𝑃𝑟𝑒𝑐𝑖𝑠𝑖𝑜𝑛 × 𝑅𝑒𝑐𝑎𝑙𝑙
+𝑃𝑟𝑒𝑐𝑖𝑠𝑖𝑜𝑛 + 𝑅𝑒𝑐𝑎𝑙𝑙  
+
+===== PAGE 13 =====
+10.6. ROC-AUC 
+𝑇𝑃𝑅 = 𝑇𝑃
+𝑇𝑃 + 𝐹𝑁 
+𝐹𝑃𝑅 = 𝐹𝑃
+𝐹𝑃 + 𝑇𝑁 
+11. REFERENCES  
+[1] Gorishniy, Y ., Kotelnikov, A., & Babenko, A. (2024). Tabm: Advancing tabular deep 
+learning with parameter-efficient ensembling. arXiv preprint arXiv:2410.24210. 
+[2] Raieli, S. (2025). Tabular deep learning: a survey from small neural networks to large 
+language models. Authorea Preprints. 
+[3] Barkov, V., Schmidinger, J., Gebbers, R., & Atzmueller, M. (2026). Modern Neural 
+Networks for Small Tabular Datasets: The New Default for Field -Scale Digital Soil 
+Mapping?. European Journal of Soil Science, 77(2), e70299. 
+[4] Lahoti, A., Li, K. Y., Chen, B., Wang, C., Bick, A., Kolter, J. Z., ... & Gu, A. (2026). Mamba-
+3: Improved sequence modeling using state space principles.  arXiv preprint 
+arXiv:2603.15569. 
+[5] Somvanshi, S., Islam, M. M., Mimi, M. S., Polock, S. B. B., Chhetri, G., & Das, S. (2025). 
+From s4 to mamba: A comprehensive survey on structured state space models.  arXiv 
+preprint arXiv:2503.18970. 
+[6] Kurniawan, Y. I., Rachmadi, M. F., Ramadhan, A. W., & Jatmiko, W. (2025). Mamba -
+Based Deep Learning Methods in Medical Image Analysis: A Systematic Literature 
+Review. IEEE Access, 13, 208801-208831. 
+[7] Kim, J., Lee, J., Lin, J., Kanani, A., Miao, S., Ogras, U., & Park, J. (2025). eMamba: 
+efficient acceleration framework for Mamba models in edge computing.  ACM 
+Transactions on Embedded Computing Systems, 24(5s), 1-22. 
+[8] Adult - UCI Machine Learning Repository . (n.d.). https://archive-
+beta.ics.uci.edu/dataset/2/adult 
+[9] Checking your browser - reCAPTCHA. (n.d. -a). 
+https://www.kaggle.com/c/GiveMeSomeCredit 
+[10] Checking your browser - reCAPTCHA. (n.d. -b). 
+https://www.kaggle.com/datasets/uciml/default-of-credit-card-clients-dataset 
+[11] Checking your browser - reCAPTCHA. (n.d.-c). https://www.kaggle.com/c/otto-group-
+product-classification-challenge 
+
+===== PAGE 14 =====
+[12] Checking your browser - reCAPTCHA. (n.d. -d). 
+https://www.kaggle.com/datasets/uciml/iris 
+[13] Checking your browser - reCAPTCHA. (n.d. -e). 
+https://www.kaggle.com/datasets/yasserh/wine-quality-dataset 
+[14] Checking your browser - reCAPTCHA. (n.d. -f). 
+https://www.kaggle.com/datasets/uciml/breast-cancer-wisconsin-data 
+[15] Home credit default risk . (n.d.). Kaggle. https://www.kaggle.com/competitions/home-
+credit-default-risk 
+[16] Santander Customer Transaction Prediction . (n.d.). Kaggle. 
+https://www.kaggle.com/competitions/santander-customer-transaction-prediction 
+[17] UCI Machine Learning Repository . (n.d.). 
+https://archive.ics.uci.edu/dataset/222/bank+marketing 
+ 
+
