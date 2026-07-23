@@ -1,0 +1,13 @@
+{
+  "table_number": 4,
+  "dataset": "bank_marketing",
+  "dataset_display_name": "Bank Marketing",
+  "best_by_metric": {
+    "Acc": "gelu",
+    "Prec": "centered_softplus",
+    "Rec": "tanh_relu",
+    "F1": "relu",
+    "AUC": "leaky_relu"
+  },
+  "fastest_activation": "elu"
+}

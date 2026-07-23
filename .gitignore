@@ -8,3 +8,16 @@ __pycache__/
 artifacts/
 data/
 *.log
+
+# Keep reproducible metric records and compact summaries, not bulky by-products.
+New_Experiments_Results/logs/
+New_Experiments_Results/**/*.zip
+New_Experiments_Results/tabm_multiseed/models/
+New_Experiments_Results/tabm_multiseed/predictions/
+New_Experiments_Results/tabm_multiseed/plots/
+
+# Generated local documents and source datasets are not redistributed.
+TabM.pdf
+TabM.txt
+project_proposal.pdf
+project_proposal.txt

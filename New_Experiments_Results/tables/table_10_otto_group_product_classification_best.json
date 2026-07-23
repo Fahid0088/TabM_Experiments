@@ -1,0 +1,13 @@
+{
+  "table_number": 10,
+  "dataset": "otto_group",
+  "dataset_display_name": "Otto Group Product Classification",
+  "best_by_metric": {
+    "Acc": "tanh",
+    "Prec": "tanh",
+    "Rec": "selu",
+    "F1": "selu",
+    "AUC": "tanh"
+  },
+  "fastest_activation": "mish"
+}

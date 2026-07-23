@@ -1,0 +1,27 @@
+{
+  "dataset": "credit_card_default",
+  "dataset_display_name": "Credit Card Default",
+  "task_type": "binary",
+  "activation": "leaky_relu",
+  "seed": 123,
+  "accuracy": 0.8222222222222222,
+  "precision": 0.676950998185118,
+  "recall": 0.3748743718592965,
+  "f1_score": 0.48253557567917205,
+  "roc_auc": 0.7856737324281895,
+  "training_time": 48.23821519999183,
+  "best_epoch": 30,
+  "stop_reason": "val_patience",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      3327,
+      178
+    ],
+    [
+      622,
+      373
+    ]
+  ]
+}

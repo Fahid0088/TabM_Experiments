@@ -1,0 +1,27 @@
+{
+  "dataset": "credit_card_default",
+  "dataset_display_name": "Credit Card Default",
+  "task_type": "binary",
+  "activation": "selu",
+  "seed": 42,
+  "accuracy": 0.8188888888888889,
+  "precision": 0.6672862453531598,
+  "recall": 0.3608040201005025,
+  "f1_score": 0.4683626875407697,
+  "roc_auc": 0.7731894852292848,
+  "training_time": 51.07814209999924,
+  "best_epoch": 22,
+  "stop_reason": "val_patience",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      3326,
+      179
+    ],
+    [
+      636,
+      359
+    ]
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "dataset": "santander_customer",
+  "dataset_display_name": "Santander Customer Transaction",
+  "task_type": "binary",
+  "activation": "tanh",
+  "seed": 42,
+  "accuracy": 0.9994382285473526,
+  "precision": 0.8571428571428571,
+  "recall": 0.8108108108108109,
+  "f1_score": 0.8333333333333334,
+  "roc_auc": 0.965999166020269,
+  "training_time": 343.55348129999766,
+  "best_epoch": 23,
+  "stop_reason": "val_patience",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      42638,
+      10
+    ],
+    [
+      14,
+      60
+    ]
+  ]
+}

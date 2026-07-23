@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import random
 import time
+import traceback
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Mapping
@@ -366,8 +367,11 @@ def summarise_results(results: list[dict[str, object]]) -> tuple[pd.DataFrame, p
             training_time=("training_time", "mean"),
             best_epoch=("best_epoch", "mean"),
             accuracy_std=("accuracy", "std"),
+            precision_std=("precision", "std"),
+            recall_std=("recall", "std"),
             f1_score_std=("f1_score", "std"),
             roc_auc_std=("roc_auc", "std"),
+            training_time_std=("training_time", "std"),
         )
         .reset_index()
         .fillna(0.0)
@@ -408,9 +412,31 @@ def save_best_model_artifacts(
         )
 
 
+def load_existing_run_metrics(config: ExperimentConfig) -> list[dict[str, object]]:
+    metrics_dir = config.output_dir / "metrics"
+    if not metrics_dir.exists():
+        return []
+    requested_datasets = set(config.datasets)
+    requested_activations = set(config.activations)
+    requested_seeds = set(config.seeds)
+    existing = []
+    for metrics_path in metrics_dir.glob("*.json"):
+        payload = json.loads(metrics_path.read_text(encoding="utf-8"))
+        if (
+            payload.get("dataset") in requested_datasets
+            and payload.get("activation") in requested_activations
+            and payload.get("seed") in requested_seeds
+        ):
+            payload["_loaded_from_existing_metrics"] = True
+            existing.append(payload)
+    return existing
+
+
 def run_experiments(config: ExperimentConfig) -> None:
     output_dir = config.output_dir
     output_dir.mkdir(parents=True, exist_ok=True)
+    error_log_path = output_dir.parent / "logs" / "errors.log"
+    error_log_path.parent.mkdir(parents=True, exist_ok=True)
     device = resolve_device(config.device)
     dataset_overrides = load_dataset_overrides(config.dataset_config)
     overall_start = time.perf_counter()
@@ -430,20 +456,37 @@ def run_experiments(config: ExperimentConfig) -> None:
     print("=" * 60)
 
     prepared_by_dataset_seed: dict[tuple[str, int], PreparedDataset] = {}
-    results: list[dict[str, object]] = []
+    results: list[dict[str, object]] = load_existing_run_metrics(config)
+    completed_run_keys = {
+        (str(result["dataset"]), str(result["activation"]), int(result["seed"]))
+        for result in results
+    }
+    if results:
+        print(f"Loaded {len(results)} existing completed run metric file(s); resuming missing runs.")
+    failed_dataset_seeds: set[tuple[str, int]] = set()
 
     for dataset_name in config.datasets:
         if dataset_name not in DATASET_SPECS:
             raise KeyError(f"Unknown dataset: {dataset_name}")
         for seed in config.seeds:
             print(f"Preparing dataset={dataset_name} seed={seed}")
-            prepared_by_dataset_seed[(dataset_name, seed)] = load_and_prepare_dataset(
-                dataset_name=dataset_name,
-                seed=seed,
-                data_dir=config.data_dir,
-                dataset_overrides=dataset_overrides,
-                wine_quality_threshold=config.wine_quality_threshold,
-            )
+            try:
+                prepared_by_dataset_seed[(dataset_name, seed)] = load_and_prepare_dataset(
+                    dataset_name=dataset_name,
+                    seed=seed,
+                    data_dir=config.data_dir,
+                    dataset_overrides=dataset_overrides,
+                    wine_quality_threshold=config.wine_quality_threshold,
+                )
+            except Exception as exc:
+                label = f"{dataset_name} | dataset_prepare | seed={seed}"
+                message = f"Dataset preparation failed ({label}): {exc}"
+                print(f"  [WARN] {message}")
+                with error_log_path.open("a", encoding="utf-8") as error_log:
+                    error_log.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {message}\n")
+                    error_log.write(traceback.format_exc())
+                    error_log.write("\n")
+                failed_dataset_seeds.add((dataset_name, seed))
 
     total_runs = len(config.datasets) * len(config.activations) * len(config.seeds)
     run_bar = tqdm(total=total_runs, desc="Experiments", unit="run")
@@ -455,15 +498,30 @@ def run_experiments(config: ExperimentConfig) -> None:
                 run_label = f"{dataset_name} | {activation} | seed={seed}"
                 run_bar.set_description(f"Experiments [{run_label}]")
                 try:
+                    if (dataset_name, activation, seed) in completed_run_keys:
+                        tqdm.write(f"  [SKIP] Existing metrics found ({run_label})")
+                        run_bar.update(1)
+                        continue
+                    if (dataset_name, seed) in failed_dataset_seeds:
+                        raise RuntimeError(
+                            "Skipped because dataset preparation failed for this dataset/seed."
+                        )
                     prepared = prepared_by_dataset_seed[(dataset_name, seed)]
                     result, best_state = train_one_run(prepared, activation, seed, config, device)
                     result["input_dim"] = prepared.input_dim
                     result["n_classes"] = prepared.n_classes
                     results.append(result)
+                    completed_run_keys.add((dataset_name, activation, seed))
                     save_model_artifacts(result, best_state, config)
                     write_run_artifacts(result, output_dir)
                 except Exception as exc:
                     tqdm.write(f"  [WARN] Run failed ({run_label}): {exc}")
+                    with error_log_path.open("a", encoding="utf-8") as error_log:
+                        error_log.write(
+                            f"{time.strftime('%Y-%m-%d %H:%M:%S')} Run failed ({run_label}): {exc}\n"
+                        )
+                        error_log.write(traceback.format_exc())
+                        error_log.write("\n")
                     failed_runs.append(run_label)
                 run_bar.update(1)
 
@@ -490,7 +548,10 @@ def run_experiments(config: ExperimentConfig) -> None:
         save_training_time_plot(summary_df, output_dir)
         save_heatmap(summary_df, "accuracy", output_dir)
         save_heatmap(summary_df, "f1_score", output_dir)
-        save_best_model_artifacts(results, summary_df, output_dir)
+        if all("y_true" in result and "avg_probabilities" in result for result in results):
+            save_best_model_artifacts(results, summary_df, output_dir)
+        else:
+            print("Skipping aggregate best-model plots for resumed runs without raw predictions.")
 
         print(f"\nCompleted {len(results)}/{total_runs} runs successfully.")
         print(f"Results saved to: {output_dir}")

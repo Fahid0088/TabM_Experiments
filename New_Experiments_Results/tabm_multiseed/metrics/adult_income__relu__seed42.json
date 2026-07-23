@@ -1,0 +1,27 @@
+{
+  "dataset": "adult_income",
+  "dataset_display_name": "Adult Income",
+  "task_type": "binary",
+  "activation": "relu",
+  "seed": 42,
+  "accuracy": 0.8642009007779445,
+  "precision": 0.7639275766016713,
+  "recall": 0.6257843696520251,
+  "f1_score": 0.6879899655064283,
+  "roc_auc": 0.9183023883809007,
+  "training_time": 33.96300209999026,
+  "best_epoch": 29,
+  "stop_reason": "val_patience",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      5235,
+      339
+    ],
+    [
+      656,
+      1097
+    ]
+  ]
+}

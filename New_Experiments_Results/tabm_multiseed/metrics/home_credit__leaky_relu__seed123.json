@@ -1,0 +1,27 @@
+{
+  "dataset": "home_credit",
+  "dataset_display_name": "Home Credit Default Risk",
+  "task_type": "binary",
+  "activation": "leaky_relu",
+  "seed": 123,
+  "accuracy": 0.824,
+  "precision": 0.7084188911704312,
+  "recall": 0.34673366834170855,
+  "f1_score": 0.46558704453441296,
+  "roc_auc": 0.7848387443637589,
+  "training_time": 784.9585221000016,
+  "best_epoch": 38,
+  "stop_reason": "max_epochs",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      3363,
+      142
+    ],
+    [
+      650,
+      345
+    ]
+  ]
+}

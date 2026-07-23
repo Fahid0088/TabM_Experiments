@@ -1,0 +1,27 @@
+{
+  "dataset": "give_me_some_credit",
+  "dataset_display_name": "Give Me Some Credit",
+  "task_type": "binary",
+  "activation": "sigmoid",
+  "seed": 456,
+  "accuracy": 0.7965941343424787,
+  "precision": 0.6600985221674877,
+  "recall": 0.4785714285714286,
+  "f1_score": 0.5548654244306418,
+  "roc_auc": 0.8382377275234418,
+  "training_time": 20.32420559998718,
+  "best_epoch": 28,
+  "stop_reason": "val_patience",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      708,
+      69
+    ],
+    [
+      146,
+      134
+    ]
+  ]
+}

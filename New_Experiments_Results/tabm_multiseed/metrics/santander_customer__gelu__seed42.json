@@ -1,0 +1,27 @@
+{
+  "dataset": "santander_customer",
+  "dataset_display_name": "Santander Customer Transaction",
+  "task_type": "binary",
+  "activation": "gelu",
+  "seed": 42,
+  "accuracy": 0.9992509713964702,
+  "precision": 0.8,
+  "recall": 0.7567567567567568,
+  "f1_score": 0.7777777777777778,
+  "roc_auc": 0.9720261905124032,
+  "training_time": 1257.442994500001,
+  "best_epoch": 7,
+  "stop_reason": "val_patience",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      42634,
+      14
+    ],
+    [
+      18,
+      56
+    ]
+  ]
+}

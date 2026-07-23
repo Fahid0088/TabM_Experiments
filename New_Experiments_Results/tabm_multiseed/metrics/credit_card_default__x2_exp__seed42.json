@@ -1,0 +1,27 @@
+{
+  "dataset": "credit_card_default",
+  "dataset_display_name": "Credit Card Default",
+  "task_type": "binary",
+  "activation": "x2_exp",
+  "seed": 42,
+  "accuracy": 0.8191111111111111,
+  "precision": 0.674373795761079,
+  "recall": 0.35175879396984927,
+  "f1_score": 0.4623513870541612,
+  "roc_auc": 0.7723490490971261,
+  "training_time": 73.50812399999995,
+  "best_epoch": 24,
+  "stop_reason": "val_patience",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      3336,
+      169
+    ],
+    [
+      645,
+      350
+    ]
+  ]
+}

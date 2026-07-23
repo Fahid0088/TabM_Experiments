@@ -1,0 +1,27 @@
+{
+  "dataset": "give_me_some_credit",
+  "dataset_display_name": "Give Me Some Credit",
+  "task_type": "binary",
+  "activation": "elu",
+  "seed": 42,
+  "accuracy": 0.7975402081362346,
+  "precision": 0.6145833333333334,
+  "recall": 0.6321428571428571,
+  "f1_score": 0.6232394366197183,
+  "roc_auc": 0.8480671998529141,
+  "training_time": 10.478567900005146,
+  "best_epoch": 9,
+  "stop_reason": "val_patience",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      666,
+      111
+    ],
+    [
+      103,
+      177
+    ]
+  ]
+}

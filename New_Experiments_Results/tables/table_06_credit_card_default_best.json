@@ -1,0 +1,13 @@
+{
+  "table_number": 6,
+  "dataset": "credit_card_default",
+  "dataset_display_name": "Credit Card Default",
+  "best_by_metric": {
+    "Acc": "centered_softplus",
+    "Prec": "gelu",
+    "Rec": "centered_softplus",
+    "F1": "centered_softplus",
+    "AUC": "tanh_relu"
+  },
+  "fastest_activation": "mish"
+}

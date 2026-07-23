@@ -1,0 +1,82 @@
+{
+  "dataset": "otto_group",
+  "dataset_display_name": "Otto Group Product Classification",
+  "task_type": "multiclass",
+  "activation": "elish",
+  "seed": 42,
+  "accuracy": 0.6796116504854369,
+  "precision": 0.6767212647667212,
+  "recall": 0.6593454489455783,
+  "f1_score": 0.666727791372017,
+  "roc_auc": 0.9239220740636778,
+  "training_time": 164.60566970000218,
+  "best_epoch": 9,
+  "stop_reason": "val_patience",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      56,
+      20,
+      43,
+      3,
+      7,
+      11,
+      0
+    ],
+    [
+      21,
+      116,
+      16,
+      5,
+      35,
+      17,
+      5
+    ],
+    [
+      37,
+      5,
+      227,
+      6,
+      10,
+      4,
+      0
+    ],
+    [
+      1,
+      5,
+      2,
+      219,
+      0,
+      1,
+      0
+    ],
+    [
+      7,
+      43,
+      14,
+      5,
+      72,
+      6,
+      0
+    ],
+    [
+      17,
+      21,
+      6,
+      4,
+      5,
+      89,
+      0
+    ],
+    [
+      0,
+      12,
+      0,
+      1,
+      1,
+      0,
+      61
+    ]
+  ]
+}

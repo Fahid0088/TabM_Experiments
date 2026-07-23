@@ -1,0 +1,13 @@
+{
+  "table_number": 11,
+  "dataset": "santander_customer",
+  "dataset_display_name": "Santander Customer Transaction",
+  "best_by_metric": {
+    "Acc": "tanh",
+    "Prec": "selu",
+    "Rec": "tanh",
+    "F1": "tanh",
+    "AUC": "elu"
+  },
+  "fastest_activation": "elish"
+}

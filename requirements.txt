@@ -6,3 +6,5 @@ torch>=2.5
 pypdf>=5.0
 openpyxl>=3.1
 xlrd>=2.0
+tqdm>=4.69
+tabulate>=0.10

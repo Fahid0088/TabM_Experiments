@@ -1,0 +1,27 @@
+{
+  "dataset": "bank_marketing",
+  "dataset_display_name": "Bank Marketing",
+  "task_type": "binary",
+  "activation": "elish",
+  "seed": 456,
+  "accuracy": 0.9060749041580655,
+  "precision": 0.6074380165289256,
+  "recall": 0.5561160151324086,
+  "f1_score": 0.5806451612903226,
+  "roc_auc": 0.9362387159140224,
+  "training_time": 96.71056469998439,
+  "best_epoch": 36,
+  "stop_reason": "max_epochs",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      5704,
+      285
+    ],
+    [
+      352,
+      441
+    ]
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "table_number": 5,
+  "dataset": "breast_cancer_wisconsin",
+  "dataset_display_name": "Breast Cancer Wisconsin",
+  "best_by_metric": {
+    "Acc": "selu_snake",
+    "Prec": "x2_exp",
+    "Rec": "selu_snake",
+    "F1": "selu_snake",
+    "AUC": "selu_snake"
+  },
+  "fastest_activation": "selu"
+}

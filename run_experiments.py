@@ -36,7 +36,7 @@ def parse_args() -> argparse.Namespace:
         "--seeds",
         nargs="+",
         type=int,
-        default=[42],
+        default=[42, 123, 456],
         help="Random seeds to evaluate.",
     )
     parser.add_argument("--epochs", type=int, default=40)

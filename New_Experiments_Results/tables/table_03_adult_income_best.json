@@ -1,0 +1,13 @@
+{
+  "table_number": 3,
+  "dataset": "adult_income",
+  "dataset_display_name": "Adult Income",
+  "best_by_metric": {
+    "Acc": "leaky_relu",
+    "Prec": "sigmoid",
+    "Rec": "swish",
+    "F1": "swish",
+    "AUC": "swish"
+  },
+  "fastest_activation": "centered_softplus"
+}

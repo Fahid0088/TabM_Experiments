@@ -1,0 +1,27 @@
+{
+  "dataset": "breast_cancer_wisconsin",
+  "dataset_display_name": "Breast Cancer Wisconsin",
+  "task_type": "binary",
+  "activation": "selu_snake",
+  "seed": 456,
+  "accuracy": 0.9418604651162791,
+  "precision": 0.9090909090909091,
+  "recall": 0.9375,
+  "f1_score": 0.9230769230769231,
+  "roc_auc": 0.9913194444444444,
+  "training_time": 0.47036939999088645,
+  "best_epoch": 7,
+  "stop_reason": "val_patience",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      51,
+      3
+    ],
+    [
+      2,
+      30
+    ]
+  ]
+}

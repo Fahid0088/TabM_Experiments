@@ -1,0 +1,27 @@
+{
+  "dataset": "credit_card_default",
+  "dataset_display_name": "Credit Card Default",
+  "task_type": "binary",
+  "activation": "tanh_relu",
+  "seed": 456,
+  "accuracy": 0.826,
+  "precision": 0.7226890756302521,
+  "recall": 0.3457286432160804,
+  "f1_score": 0.4677090414683889,
+  "roc_auc": 0.7824867561774637,
+  "training_time": 56.37522790001822,
+  "best_epoch": 40,
+  "stop_reason": "max_epochs",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      3373,
+      132
+    ],
+    [
+      651,
+      344
+    ]
+  ]
+}

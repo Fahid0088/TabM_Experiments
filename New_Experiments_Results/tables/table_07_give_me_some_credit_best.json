@@ -1,0 +1,13 @@
+{
+  "table_number": 7,
+  "dataset": "give_me_some_credit",
+  "dataset_display_name": "Give Me Some Credit",
+  "best_by_metric": {
+    "Acc": "centered_softplus",
+    "Prec": "selu_mish",
+    "Rec": "leaky_relu",
+    "F1": "centered_softplus",
+    "AUC": "mish"
+  },
+  "fastest_activation": "leaky_relu"
+}

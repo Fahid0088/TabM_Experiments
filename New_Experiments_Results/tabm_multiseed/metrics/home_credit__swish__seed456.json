@@ -1,0 +1,27 @@
+{
+  "dataset": "home_credit",
+  "dataset_display_name": "Home Credit Default Risk",
+  "task_type": "binary",
+  "activation": "swish",
+  "seed": 456,
+  "accuracy": 0.8273333333333334,
+  "precision": 0.7154150197628458,
+  "recall": 0.36381909547738694,
+  "f1_score": 0.4823451032644903,
+  "roc_auc": 0.7835608857411165,
+  "training_time": 811.3329548000002,
+  "best_epoch": 31,
+  "stop_reason": "val_patience",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      3361,
+      144
+    ],
+    [
+      633,
+      362
+    ]
+  ]
+}

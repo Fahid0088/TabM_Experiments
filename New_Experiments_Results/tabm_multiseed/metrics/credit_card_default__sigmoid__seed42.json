@@ -1,0 +1,27 @@
+{
+  "dataset": "credit_card_default",
+  "dataset_display_name": "Credit Card Default",
+  "task_type": "binary",
+  "activation": "sigmoid",
+  "seed": 42,
+  "accuracy": 0.8208888888888889,
+  "precision": 0.6964656964656964,
+  "recall": 0.33668341708542715,
+  "f1_score": 0.453929539295393,
+  "roc_auc": 0.7724891217858192,
+  "training_time": 64.79228290000174,
+  "best_epoch": 39,
+  "stop_reason": "max_epochs",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      3359,
+      146
+    ],
+    [
+      660,
+      335
+    ]
+  ]
+}

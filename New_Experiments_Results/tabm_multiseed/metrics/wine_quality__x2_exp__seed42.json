@@ -1,0 +1,27 @@
+{
+  "dataset": "wine_quality",
+  "dataset_display_name": "Wine Quality",
+  "task_type": "binary",
+  "activation": "x2_exp",
+  "seed": 42,
+  "accuracy": 0.7125,
+  "precision": 0.7322834645669292,
+  "recall": 0.7265625,
+  "f1_score": 0.7294117647058823,
+  "roc_auc": 0.8196847098214286,
+  "training_time": 3.2351505999977235,
+  "best_epoch": 40,
+  "stop_reason": "max_epochs",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      78,
+      34
+    ],
+    [
+      35,
+      93
+    ]
+  ]
+}

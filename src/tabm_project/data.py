@@ -121,8 +121,10 @@ def _load_adult_income(
     overrides: Mapping[str, Mapping[str, object]] | None,
     _wine_quality_threshold: int,
 ) -> tuple[pd.DataFrame, pd.Series]:
-    if overrides and "adult_income" in overrides and "path" in overrides["adult_income"]:
-        spec = FileDatasetSpec(path_candidates=("adult_income\\data.csv",), target_candidates=("target",))
+    spec = FileDatasetSpec(path_candidates=("adult_income\\data.csv",), target_candidates=("target",))
+    if (overrides and "adult_income" in overrides and "path" in overrides["adult_income"]) or (
+        _data_dir / "adult_income" / "data.csv"
+    ).exists():
         return _load_file_dataset("adult_income", spec, _data_dir, overrides)
     dataset = fetch_openml(name="adult", version=2, as_frame=True, parser="auto")
     x = dataset.data.copy()
@@ -135,12 +137,14 @@ def _load_bank_marketing(
     overrides: Mapping[str, Mapping[str, object]] | None,
     _wine_quality_threshold: int,
 ) -> tuple[pd.DataFrame, pd.Series]:
-    if overrides and "bank_marketing" in overrides and "path" in overrides["bank_marketing"]:
-        spec = FileDatasetSpec(
-            path_candidates=("bank_marketing\\bank.csv",),
-            target_candidates=("y", "target"),
-            sep=";",
-        )
+    spec = FileDatasetSpec(
+        path_candidates=("bank_marketing\\bank.csv",),
+        target_candidates=("y", "target"),
+        sep=";",
+    )
+    if (
+        overrides and "bank_marketing" in overrides and "path" in overrides["bank_marketing"]
+    ) or (_data_dir / "bank_marketing" / "bank.csv").exists():
         return _load_file_dataset("bank_marketing", spec, _data_dir, overrides)
     dataset = fetch_openml(
         name="bank-marketing", version=1, as_frame=True, parser="auto"

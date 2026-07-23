@@ -80,6 +80,18 @@ Each run produces:
 - per-run ROC plots
 - per-experiment prediction files
 
+## Camera-ready experiment results
+
+The curated outputs used for the camera-ready revision are under `New_Experiments_Results/`:
+
+- `tabm_multiseed/metrics/`: saved metric record for every completed TabM run;
+- `tabm_multiseed/summary_metrics*.csv` and `per_run_metrics.csv`: consolidated multi-seed metrics;
+- `baselines/`: XGBoost and LightGBM comparisons;
+- `significance_tests/`: paired comparison output; and
+- `tables/`: publication-ready dataset and baseline summary tables.
+
+Large, regenerable checkpoints, raw predictions, per-run plots, logs, archives, local datasets, and virtual environments are deliberately excluded from version control.
+
 ## Notes
 
 - Binary and multiclass classification are both supported.

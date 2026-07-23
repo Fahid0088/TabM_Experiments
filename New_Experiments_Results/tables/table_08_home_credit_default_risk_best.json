@@ -1,0 +1,13 @@
+{
+  "table_number": 8,
+  "dataset": "home_credit",
+  "dataset_display_name": "Home Credit Default Risk",
+  "best_by_metric": {
+    "Acc": "elish",
+    "Prec": "selu",
+    "Rec": "centered_softplus",
+    "F1": "centered_softplus",
+    "AUC": "tanh_relu"
+  },
+  "fastest_activation": "relu"
+}

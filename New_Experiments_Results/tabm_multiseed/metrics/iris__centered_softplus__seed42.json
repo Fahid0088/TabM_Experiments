@@ -1,0 +1,34 @@
+{
+  "dataset": "iris",
+  "dataset_display_name": "Iris",
+  "task_type": "multiclass",
+  "activation": "centered_softplus",
+  "seed": 42,
+  "accuracy": 0.782608695652174,
+  "precision": 0.8717948717948718,
+  "recall": 0.7916666666666666,
+  "f1_score": 0.7691197691197691,
+  "roc_auc": 0.8916666666666666,
+  "training_time": 0.18634129999554716,
+  "best_epoch": 1,
+  "stop_reason": "val_patience",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      7,
+      0,
+      0
+    ],
+    [
+      0,
+      3,
+      5
+    ],
+    [
+      0,
+      0,
+      8
+    ]
+  ]
+}

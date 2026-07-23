@@ -1,0 +1,13 @@
+{
+  "table_number": 9,
+  "dataset": "iris",
+  "dataset_display_name": "Iris",
+  "best_by_metric": {
+    "Acc": "selu_snake",
+    "Prec": "selu_snake",
+    "Rec": "selu_snake",
+    "F1": "selu_snake",
+    "AUC": "x2_exp"
+  },
+  "fastest_activation": "sigmoid"
+}

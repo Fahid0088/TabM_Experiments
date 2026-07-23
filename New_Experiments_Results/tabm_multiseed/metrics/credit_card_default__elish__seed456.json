@@ -1,0 +1,27 @@
+{
+  "dataset": "credit_card_default",
+  "dataset_display_name": "Credit Card Default",
+  "task_type": "binary",
+  "activation": "elish",
+  "seed": 456,
+  "accuracy": 0.8268888888888889,
+  "precision": 0.711764705882353,
+  "recall": 0.36482412060301506,
+  "f1_score": 0.48239202657807306,
+  "roc_auc": 0.7824967920916995,
+  "training_time": 43.25227980001364,
+  "best_epoch": 18,
+  "stop_reason": "val_patience",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      3358,
+      147
+    ],
+    [
+      632,
+      363
+    ]
+  ]
+}

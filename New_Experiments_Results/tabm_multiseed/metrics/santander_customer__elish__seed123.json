@@ -1,0 +1,27 @@
+{
+  "dataset": "santander_customer",
+  "dataset_display_name": "Santander Customer Transaction",
+  "task_type": "binary",
+  "activation": "elish",
+  "seed": 123,
+  "accuracy": 0.9982678713543374,
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1_score": 0.0,
+  "roc_auc": 0.5,
+  "training_time": 7.43218249999336,
+  "best_epoch": 1,
+  "stop_reason": "nan_detected",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      42648,
+      0
+    ],
+    [
+      74,
+      0
+    ]
+  ]
+}

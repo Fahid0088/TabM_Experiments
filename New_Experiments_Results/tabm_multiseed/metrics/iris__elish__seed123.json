@@ -1,0 +1,34 @@
+{
+  "dataset": "iris",
+  "dataset_display_name": "Iris",
+  "task_type": "multiclass",
+  "activation": "elish",
+  "seed": 123,
+  "accuracy": 0.7391304347826086,
+  "precision": 0.8301282051282052,
+  "recall": 0.75,
+  "f1_score": 0.6984126984126985,
+  "roc_auc": 0.9500000000000001,
+  "training_time": 0.656510700006038,
+  "best_epoch": 18,
+  "stop_reason": "val_patience",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      7,
+      0,
+      0
+    ],
+    [
+      1,
+      2,
+      5
+    ],
+    [
+      0,
+      0,
+      8
+    ]
+  ]
+}

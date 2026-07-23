@@ -1,0 +1,27 @@
+{
+  "dataset": "santander_customer",
+  "dataset_display_name": "Santander Customer Transaction",
+  "task_type": "binary",
+  "activation": "selu_snake",
+  "seed": 123,
+  "accuracy": 0.9989934928140068,
+  "precision": 0.7012987012987013,
+  "recall": 0.7297297297297297,
+  "f1_score": 0.7152317880794702,
+  "roc_auc": 0.9774327999918884,
+  "training_time": 225.78175650001504,
+  "best_epoch": 6,
+  "stop_reason": "val_patience",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      42625,
+      23
+    ],
+    [
+      20,
+      54
+    ]
+  ]
+}

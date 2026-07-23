@@ -1,0 +1,27 @@
+{
+  "dataset": "bank_marketing",
+  "dataset_display_name": "Bank Marketing",
+  "task_type": "binary",
+  "activation": "leaky_relu",
+  "seed": 42,
+  "accuracy": 0.9093187850191684,
+  "precision": 0.6205962059620597,
+  "recall": 0.5775535939470365,
+  "f1_score": 0.5983017635532332,
+  "roc_auc": 0.9327632395415133,
+  "training_time": 107.35319639999943,
+  "best_epoch": 39,
+  "stop_reason": "max_epochs",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      5709,
+      280
+    ],
+    [
+      335,
+      458
+    ]
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "dataset": "home_credit",
+  "dataset_display_name": "Home Credit Default Risk",
+  "task_type": "binary",
+  "activation": "selu_mish",
+  "seed": 456,
+  "accuracy": 0.8266666666666667,
+  "precision": 0.7342047930283224,
+  "recall": 0.33869346733668343,
+  "f1_score": 0.46354883081155435,
+  "roc_auc": 0.7796305349859138,
+  "training_time": 451.89385310000216,
+  "best_epoch": 38,
+  "stop_reason": "max_epochs",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      3383,
+      122
+    ],
+    [
+      658,
+      337
+    ]
+  ]
+}

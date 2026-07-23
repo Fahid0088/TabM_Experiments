@@ -1,0 +1,13 @@
+{
+  "table_number": 12,
+  "dataset": "wine_quality",
+  "dataset_display_name": "Wine Quality",
+  "best_by_metric": {
+    "Acc": "selu_mish",
+    "Prec": "x2_exp",
+    "Rec": "sigmoid",
+    "F1": "selu_mish",
+    "AUC": "x2_exp"
+  },
+  "fastest_activation": "sigmoid"
+}

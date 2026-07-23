@@ -1,0 +1,663 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{stfloats}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{url}
+\usepackage{balance}
+
+\definecolor{darkbrown}{HTML}{5A3218}
+\definecolor{midbrown}{HTML}{8A5A2B}
+\definecolor{lightbrown}{HTML}{D9B894}
+\definecolor{palebrown}{HTML}{F4E6D7}
+\definecolor{bestbrown}{HTML}{CDA06A}
+\definecolor{softbrown}{HTML}{EFE0CF}
+\newcommand{\rev}[1]{{\color{red}#1}}
+
+\newcommand{\maybeincludegraphics}[2][]{%
+\IfFileExists{#2}{\includegraphics[#1]{#2}}{%
+\fbox{\parbox[c][0.16\textheight][c]{0.9\linewidth}{\centering\scriptsize Missing image: \texttt{#2}}}}}
+\setcounter{topnumber}{5}
+\setcounter{bottomnumber}{5}
+\setcounter{totalnumber}{10}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.85}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{Find Which Activation Function Give Better Results for Different Tabular Datasets for TabM Model}
+
+
+\author{
+    \makebox[\textwidth][c]{
+        \begin{tabular}{c}
+
+        \IEEEauthorblockN{Fahid Imran}
+        \IEEEauthorblockA{\textit{Dept. of Artificial Intelligence} \\
+        \textit{FAST School of Computing}\\
+        NUCES, Islamabad, Pakistan \\
+        i230061@isb.nu.edu.pk}
+
+        \end{tabular}
+        \hfill
+        \begin{tabular}{c}
+            \IEEEauthorblockN{Abdullah Qadri} 
+            \IEEEauthorblockA{\textit{Dept. of Artificial Intelligence} \\
+            \textit{FAST School of Computing}\\
+            NUCES, Islamabad, Pakistan \\
+            i230089@isb.nu.edu.pk}
+        \end{tabular}
+        \hfill
+        \begin{tabular}{c}
+            \IEEEauthorblockN{Ahmad Hassan} 
+            \IEEEauthorblockA{\textit{Dept. of Artificial Intelligence} \\
+            \textit{FAST School of Computing}\\
+            NUCES, Islamabad, Pakistan \\
+            i230059@isb.nu.edu.pk}
+        \end{tabular}
+    }
+    \\[0.2cm] % Adjust this for the vertical gap between the top 3 and bottom 2
+    \makebox[\textwidth][c]{
+        \begin{tabular}{c}
+            \IEEEauthorblockN{Mohsin Khan} 
+            \IEEEauthorblockA{\textit{Dept. of Artificial Intelligence} \\
+            \textit{FAST School of Computing}\\
+            NUCES, Islamabad, Pakistan \\
+            mohsin.khan@isb.nu.edu.pk}
+        \end{tabular}
+        \hspace{2cm} % Horizontal distance between the bottom two authors
+        \begin{tabular}{c}
+            \IEEEauthorblockN{Palwasha Zahid} 
+            \IEEEauthorblockA{\textit{Dept. of Artificial Intelligence} \\
+            \textit{FAST School of Computing}\\
+            NUCES, Islamabad, Pakistan \\
+            palwasha.zahid@isb.nu.edu.pk}
+        \end{tabular}
+    }
+}
+
+\maketitle
+
+\begin{abstract}
+Tabular data contains so many nonlinear relationships with a multitude of different patterns and their respective levels of smoothing, saturation and decision boundary characteristics, that each data type will require a different level of performance from its model. In some cases, such as medical diagnosis tables there will be a higher level of smoothing required for optimum Pattern recognition, other tabular data types, such as multi-class product tables, credit risk tables and banking response tables, will have a lower level of smoothing requirement for pattern recognition. But many of the current neural networks have a preference for rectified linear unit (ReLU) or another activation function in the process of constructing their models, further complicating the issue. This research aims to see whether or not that’s the case with the default ReLU activation function in TabM's efficient progeny ensemble when used with the entire data types. Four newly developed activation functions (scaled Exponential Linear Snake, scaled Exponential Linear Mish and center softplus, Quadratic Swish) were selected for testing. The overall methodology used for the ten different tabular datasets (including binary and multi-class datasets) included identical preprocessing steps, training of the models and reporting of results to evaluate how the selection of the correct activation function affected the performance of each data type. This result showed that the change of activation function resulted in positive and negative impact on the prediction mechanism of the model depending on the type of activation function used.
+Although Rectified Linear Units (ReLUs) continue to show good performance on several tasks, they are out-performed by both smooth and hybrid activation functions when comparing performance using the F1 score, precision and recall. 
+\end{abstract}
+
+\begin{IEEEkeywords}
+Tabular Data, TabM, activation functions, Ensembling, heterogeneous nonlinearity, classification.
+\end{IEEEkeywords}
+
+\section{Introduction}
+In general, most of the machine learning solutions we see ‘live’ in practice are employed on tabular data – the data that goes into and out of customer records, the data gathered from the history of customer transactions, the data gathered from measurements of diagnostic data, the data gathered from questionnaires, or the data gathered from customer demographic characteristics or engineered risk indicators. Tabular datasets typically do not have a single "geometry" like images or text do, meaning that they consist of several different types of features (e.g. continuous, categorical, sparse, ordinal, noisy, unbalanced, and highly correlated). Thus, even two tabular data sets consisting of the same number of rows can need very different kinds of nonlinear transformations before they can be separated by a classifier into their respective set of class labels. 
+
+
+Tree-based ensembles (such as random forests) have been highly successful when the data is tabular, and it enables them to handle feature interactions, feature threshold effects, and provides a natural way of modelling such features. However, neural networks are compelling for their capacity to fit end-to-end, be able to share representations, have differentiable objectives, and being seamlessly integrated into current deep learning pipelines. Research on tabular neural networks has been focused on the backbone network that is more powerful, the novel or improved method of retrieval and pre-training and in-context leaning. Specifically, TabM is relevant due to its ability to improve performance of multilayer perceptrons by in-network embedding of efficient ensembles \cite{tabm}.
+
+Rather than having many explicit sub-models, TabM uses a number of implicit sub-models, and makes predictions by averaging the outputs of these sub-models. One important fact about this is that it includes a small contribution, namely the activation function, but it is a very important question to be able to answer about the modeling: What nonlinear operation is performed after each linear operation? The Rectified Linear Units (ReLU) are widely used as they are fast to compute, do not saturate much for larger positive activation amplitudes and do not suffer from unrealistic saturation much for extreme activation amplitudes. However, tabular datasets likely contain other nonlinear shapes that can be used in place of Rectified Linear Units. Some examples are smooth functions which are able to preserve negatively-influenced evidence from a process, which is weak; saturating functions which limit stretches of the process response to some linear operation; gated self-gated functions which allow a process softly negative effect; and hybrid functions which are stable and rely on the negatively-influenced evidence, while on the positively-influenced, they rely on a highly-expressive, saturating function. This leads to another motivation behind this work: that the dataset might manifest very different kinds of nonlinear behavior, thus, it may be dataset-specific as well which function to use with TabM.
+
+\subsection{Research Questions}
+This investigation consists of four questions for research purpose.
+
+\textbf{Research Question 1:} Is the Rectified Linear Unit neural activation function a good universal default function for TabM style tabular classifiers for some datasets, and if not, what are the alternatives? 
+
+\textbf{Research Question 2:} For the task of activation types, what is the most appropriate type of activation for metrics accuracy, precision, recall, f1-score, auc and training speed?
+
+
+\subsection{Contributions}
+These are the contributions summarized. We use a TabM-based classifiers, together with BatchEnsemble adapters and member specific prediction heads. Instead, we will be studying 15 activation functions for all 10 datasets with the same training pipeline. Thirdly, for every activation we explicitly assign its equation or some piecewise function if necessary and give the image places within the activation table. Lastly, we cross-check all reported results by direct access to the \texttt{artifacts/metrics} and get one column IEEE tables per dataset.
+
+\section{Related Work}
+\subsection{Tabular Learning}
+For tabular prediction, models that can handle minimal preprocessing methods for different types of features' distributions with tolerance to missing data and nonlinearity of slices are popular models, such as decision tree, random forest (RF), gradient boosting, XGBoost, LightGBM, and CatBoost \cite{xgboost,lightgbm,catboost}. For many competitions and applied systems these methods are still good baselines to work with. This means that as they are being successful, it is also wise to be suspect about evaluating tabular neural networks (TNN) for effectiveness: A neural model can only be useful if it can provide a competitive level of accuracy or it can easily integrate with a new application, or it may have modeling flexibility.
+
+\subsection{Neural Network Models for Tabular Data}
+The first multilayer perceptrons performed well on computer vision and speech learning tasks and on table learning tasks they do not perform well. Not tables, computer images or language, optimization parameters, coding of categories and inductive bias weren't really suited to tables: Later system architectures added things like: attention, special normalization and feature tokenization. TabNet proposes one novel method which involves sequential feature selection with the concept of attentive masks \cite{tabnet}. Athounia et al showed that carefully tuned Feature Tokenizer Transformer can achieve competitive results \cite{fttransformer}. As in retrieval-augmented TabR \cite{tabr} examples that are close to the learning target were used as context to strengthen the tabular deep learning. All these approaches demonstrate a need for architectural bias, extending a simple feed-forward network, for tabular neural models.
+
+\subsection{Tabular Foundation Models}
+Recently, tabular predictors are seen as an incontext or pretrained modelling task. In a recent paper from 2021, tabPFN has been shown to do very well in predicting on small tabular datasets in a synthetic setting, in Nature \cite{tabpfn,tabpfnv2}. TabDPT is a research project working on planning and scaling a tabular foundation model in real data \cite{tabdpt}. TabICL is an extension of the in context learning for feature classification for big datasets \cite{tabicl}. TabFlex is the first proposal of linear attention in million-row tabular learning \cite{tabflex}. The real world data based pretraining is continued using a real-TabPFN model \cite{realtabpfn}. ConContextTab offers semantic and modality aware contextual support, TabPFN-2.5 offers a greater capacity of data and functionality \cite{contexttab,tabpfn25}. They are strong enough models and might be more computationally and/or operationally expensive than a compact supervised model. It is important, therefore, to further explore efficient neural classifiers, such as TabM.
+
+\subsection{Parameter-Efficient Ensembling and TabM}
+The trade-off with having multiple independent neural predictions often comes with an increased cost of deployment, time and memory costs. There are techniques which do, however, circumvent this using a weight matrix, with the difference that fast weights are stored for rank-one variables for each ensemble member—this is the approach that BatchEnsemble does \cite{batchensemble}. TabM takes this idea and shows that a parameter efficient ensemble MLP is sufficiently good practical baseline \cite{tabm}. We expand the input row into more machine members rows and more layers of shared state, each of which is modified only by adapters that are unique to each machine member, and project the classifiers are just averaged during prediction. Within this paper the TabM principle will be fixed and the activation function explored.
+
+\subsection{Activation Function Research}
+The Activations functions determine a shape of the hidden representation. There are some well-known saturating functions that can have Vanishing Gradiants: Logistic Sigmoid Unit (LSU) and Hyperbolic Tangent Unit (HTU). For positive numbers, the Rectified Linear Unit is helpful, and was adopted as the default activation function in many neural networks. Leaky Rectified Linear Units exactly keep a small Z-min to minimize the "losers". The negative branches of the exponential units were enhanced by two more units called Exponential Linear Unit (ELU) \cite{elu} and Scaled Exponential Linear Unit (SELU) \cite{selu} to create a more stable model. The Gaussian Error Linear Unit (GELU) \cite{gelu,swish,mish} and the Swish Self-Gated Linear Unit (SSG) \cite{elish} and Mish Self-Regularized Unit (SUR) \cite{ elish} result in smooth gating and non-monotonic behavior. A new survey is devoted to the design of more activation functions, which lists hundreds of newly proposed functions and it has been reported that there is no best function \cite{activation_survey}. 
+
+\section{Methodology}
+\subsection{Problem Formulation}
+Let's assume that we have an input dataset $\mathcal{D}=\{(x_i,y_i)\}_{i=1}^{n}$ for each value pair of input value(data) $x_i$ and output value into class or label ($y_i$). The goal is to create a predictive classifier ($f_{\theta}$) for predicting the probability of class $p(y\mid x)$. In comparing various activation functions, within the same data set of activations, the architecture's optimizer is identical to each-space; i.e.the stopping rule and the seed used were identical across each-experiment; only-the properties of the activation function (hidden) layer were altered. This will enable you to see whether the nonlinear transformation has any impact on the overall performance. 
+
+\subsection{TabM Ensemble Model}
+Assume that x is a row in the input data that is used in some processing and let $K$ be the number of implicit members of the ensemble, $x\in\mathbb{R}^{d}$. It starts with a representation of x in the ensemble dimension:
+\begin{equation}
+X = \operatorname{expand}(x) \in \mathbb{R}^{K\times d}.
+\end{equation}
+Each hidden block has a BatchEnsemble linear transformation. The pre-activation $k$ is hidden by all ensemble members, shared with element-wise multiplication, via member-specific multiplicative adapters $r_k$, $s_k$ and bias $b_k$, and is computed as: 
+\begin{equation}
+H_k = ((X_k \odot r_k)W^{\top})\odot s_k + b_k,
+\end{equation}
+Dropout is applied on the top of the selected activation function $\phi$.
+\begin{equation}
+Z_k = \operatorname{Dropout}(\phi(H_k)).
+\end{equation}
+The final head has member specific linear maps and outputs logits $o_k$. Take the average of all the predictions: 
+\begin{equation}
+\hat{p}(y\mid x)=\frac{1}{K}\sum_{k=1}^{K}\operatorname{softmax}(o_k).
+\end{equation}
+
+\begin{figure}[!t]
+\centering
+\maybeincludegraphics[width=\columnwidth]{TabM_Arch.png}
+\caption{\rev{Overview of the TabM classifier: each input row is processed by multiple implicit ensemble members with a shared backbone, and their predictions are averaged.}}
+\label{fig:tabm-arch}
+\end{figure}
+
+The whole data path is shown in Fig.~\ref{fig:tabm-arch}. The contents have to be interpreted as follows: All data rows are to be interpreted as multiple views within the same network. This can result in a performance improvement over such multiple classifier training without the expense of an ensemble.
+
+\begin{figure}[!t]
+\centering
+\maybeincludegraphics[width=\columnwidth]{TabM_zoomed_arch.png}
+\caption{\rev{TabM block: a BatchEnsemble linear transformation is followed by the selected activation and dropout.}}
+\label{fig:tabm-zoomed}
+\end{figure}
+
+Fig. ~\ref{fig:tabm-zoomed} is magnifying the blank breadcrumb trail. The activation-function study takes place at this point. All the experiments use the same block design, and only the $\phi(\cdot)$ is changed.
+
+\begin{figure}[!t]
+\centering
+\maybeincludegraphics[width=\columnwidth]{Zoomed_Ensemble_Block_arch.png}
+\caption{\rev{BatchEnsemble mechanism: a shared weight matrix is modulated by member-specific vectors, allowing diverse transformations without separate full networks.}}
+\label{fig:ensemble-block}
+\end{figure}
+
+The ensemble mechanism for using proper parameters is shown in Fig. ~\ref{fig:ensemble-block}. The common structure is described by the shared matrix while the diversity is added by the member-specific scaling-vectors. Having this diversity is important as the product class might differently interact with each member's transformed feature space.
+
+\subsection{Activation Functions}
+\rev{A list of all evaluated activation functions is provided in Table~\ref{tab:activation-functions}. SELU-Snake, SELU-Mish, Centered Softplus, and X2-Swish are implementation-level hybrid variants defined for this empirical study; they are not claimed as independently proposed activation functions. Their design combines a stable SELU-like negative branch with, respectively, periodic positive curvature, the smooth Mish positive branch, zero-centering, or a quadratic positive branch, allowing the study to test whether these nonlinear properties are useful in TabM. The SELU constants are $\lambda=1.0507$ and $\alpha=1.6733$. The recorded implementation uses the key \texttt{x2\_exp} for X2-Swish, whose negative branch is $x/(1+e^{-x})$.}
+
+\begin{table*}[!t]
+\caption{\rev{Activation functions evaluated in TabM and their mathematical definitions.}}
+\label{tab:activation-functions}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{p{0.50\textwidth}p{0.50\textwidth}}
+\rowcolor{darkbrown}\color{white}\textbf{Activation Function Name} & \color{white}\textbf{Function}\\
+\toprule
+\rowcolor{palebrown}Logistic Sigmoid Unit (Sigmoid) & $\phi(x)=\dfrac{1}{1+e^{-x}}$\\
+Hyperbolic Tangent Unit (Tanh) & $\phi(x)=\tanh(x)=\dfrac{e^x-e^{-x}}{e^x+e^{-x}}$\\
+\rowcolor{palebrown}Rectified Linear Unit (ReLU) & $\phi(x)=\begin{cases}0, & x<0,\\ x, & x\geq0.\end{cases}$\\
+Leaky Rectified Linear Unit (Leaky ReLU) & $\phi(x)=\begin{cases}\alpha x, & x<0,\\ x, & x\geq0,\end{cases}\ \alpha=0.01$\\
+\rowcolor{palebrown}Exponential Linear Unit (ELU) & $\phi(x)=\begin{cases}\alpha(e^x-1), & x<0,\\ x, & x\geq0.\end{cases}$\\
+Scaled Exponential Linear Unit (SELU) & $\phi(x)=\lambda\begin{cases}\alpha(e^x-1), & x<0,\\ x, & x\geq0.\end{cases}$\\
+\rowcolor{palebrown}Gaussian Error Linear Unit (GELU) & $\phi(x)=\tfrac{x}{2}\!\left(1 + \tanh\!\left[
+    \sqrt{\tfrac{2}{\pi}}\bigl(x + 0.044715\,x^3\bigr)
+    \right]\right)$\\
+Swish Self-Gated Linear Unit (Swish) & $\phi(x)=x\sigma(x)=\dfrac{x}{1+e^{-x}}$\\
+\rowcolor{palebrown}Mish Self-Regularized Unit (Mish) & $\phi(x)=x\tanh(\ln(1+e^x))$\\
+Exponential Linear Sigmoid Squashing Unit (ELiSH) & $\phi(x)=\begin{cases}(e^x-1)\sigma(x), & x<0,\\ x\sigma(x), & x\geq0.\end{cases}$\\
+\rowcolor{palebrown}Hyperbolic Tangent Rectified Linear Unit (Tanh-ReLU) & $\phi(x)=\begin{cases}\tanh(x), & x<0,\\ x, & x\geq0.\end{cases}$\\
+Quadratic Swish Unit (X2-Swish; code key: \texttt{x2\_exp}) & $\phi(x)=\begin{cases}\dfrac{x}{1+e^{-x}}, & x\leq0,\\ x^2, & x>0.\end{cases}$\\
+\rowcolor{palebrown}Scaled Exponential Linear Snake Unit (SELU-Snake) & $\phi(x)=\begin{cases}\lambda\alpha(e^x-1), & x\leq0,\\ x+0.2\sin^2(2x), & x>0.\end{cases}$\\
+Scaled Exponential Linear Mish Unit (SELU-Mish) & $\phi(x)=\begin{cases}\lambda\alpha(e^x-1), & x\leq0,\\ x\tanh(\ln(1+e^x)), & x>0.\end{cases}$\\
+\rowcolor{palebrown}Centered Softplus Unit (Centered Softplus) & $\phi(x)=\ln(1+e^x)-\ln2$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[!t]
+\centering
+\maybeincludegraphics[width=\columnwidth]{activation_functions.png}
+\caption{\rev{Activation shapes for the standard functions evaluated in the TabM backbone.}}
+\label{fig:activation-functions}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\maybeincludegraphics[width=\columnwidth]{New_Activations.png}
+\caption{\rev{Activation shapes for the hybrid variants evaluated in the TabM backbone.}}
+\label{fig:new-activations}
+\end{figure}
+
+\section{Experimental Setup}
+\subsection{Datasets}
+They are based on 10 datasets namely, Adult Income, Bank Marketing, Breast Cancer Wisconsin, Credit Card Default, Give Me Some Credit, Home Credit Default Risk, Iris, Otto Group Product Classification, Santander Customer Transaction, and Wine Quality. It is interesting to see that these datasets cover various nonlinear regimes - medical data with only a few signals (small benign dataset); flower classification (short and medium sized multiclass problem); indication of a product class (classification with many empty elements, medium sized dataset); credit risk prediction (medium sized switching problem); marketing response prediction (swapping problem with few classes, small dataset); transaction classification (highly imbalanced problem, large dataset). It is not to say that one is the "optimal" activation across data-sets, but merely to observe the behavior of the activation when applied to different data-sets.
+
+\subsection{Preprocessing}
+All datasets go through the project pipeline. Statistics of the training split are used to normalize numerical features.Numerical features are normalized using stats of the training split. The one-hot vectors represent the categorical variables. Class indices are used as the representation of binary or multiclass targets. We then binarize the Wine Quality data with the project threshold. Stratified splitting offers the opportunity to keep the ratio of the classes in train, validation, and test sets the same.
+
+\subsection{Training Protocol}
+\rev{Each activation was trained with the same TabM classifier and protocol across three random seeds (42, 123, and 456). We used 40 epochs, patience of 8, batch size 256, learning rate $10^{-3}$, weight decay $10^{-4}$, hidden dimension 256, three blocks, dropout 0.2, and 32 implicit ensemble members. Early stopping used validation ROC-AUC. Thus, activation function was the only experimental variable.}
+
+\subsection{Evaluation Metrics}
+\rev{We report mean $\pm$ standard deviation across seeds for accuracy, precision, recall, F1 score, ROC-AUC, and training time. For binary datasets, precision, recall, and F1 use the positive class; for multiclass datasets, they are macro averages. Higher predictive metrics are better, whereas lower training time is better. All reported values were generated from the saved per-run metrics.}
+
+\section{Result Verification}
+\subsection{Result Verification}
+\rev{The revised result set contains 450 saved TabM runs (10 datasets $\times$ 15 activations $\times$ 3 seeds), with no missing dataset--activation combinations. XGBoost and LightGBM were also evaluated using the same three seeds. The compact tables below report the strongest TabM result for each displayed metric to fit the six-page limit; all results were computed directly from the saved per-run artifacts.}
+
+\subsection{Overall Findings}
+\rev{Table~\ref{tab:revised-results} shows that the best activation remains dataset- and metric-dependent. Tree baselines are competitive or better on several datasets, whereas the best TabM activation is stronger on Bank Marketing, Credit Card Default, Give Me Some Credit, Home Credit Default Risk, and selected Otto metrics. We therefore make descriptive rather than universal claims: three seeds provide uncertainty estimates, but do not support broad claims of statistical superiority after multiple comparisons.}
+
+\iffalse
+
+\begin{table*}[!t]
+\caption{Table Of Best Function, Per Dataset/Per Metric}
+\label{tab:best-summary}
+\centering\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\rowcolor{darkbrown}\color{white}\textbf{Dataset} & \color{white}\textbf{Accuracy} & \color{white}\textbf{Precision} & \color{white}\textbf{Recall} & \color{white}\textbf{F1} & \color{white}\textbf{Area} & \color{white}\textbf{Fastest Time}\\
+\toprule
+\rowcolor{palebrown}Adult Income & ELiSH (0.8653) & Centered Softplus (0.7737) & SELU-Snake (0.6515) & Sigmoid (0.6970) & Sigmoid (0.9188) & Centered Softplus (39.65 s)\\
+Bank Marketing & GELU (0.9127) & Tanh (0.6705) & Leaky ReLU (0.5700) & Leaky ReLU (0.5967) & GELU (0.9335) & Centered Softplus (35.78 s)\\
+\rowcolor{palebrown}Breast Cancer Wisconsin & ELU (0.9884) & Centered Softplus (1.0000) & ELU (0.9688) & ELU (0.9841) & ELiSH (1.0000) & Centered Softplus (0.20 s)\\
+Credit Card Default & ELiSH (0.8231) & Mish (0.6992) & Centered Softplus (0.3859) & Centered Softplus (0.4889) & Sigmoid (0.7769) & SELU (11.58 s)\\
+\rowcolor{palebrown}Give Me Some Credit & SELU-Mish (0.8061) & SELU-Snake (0.6893) & Sigmoid (0.5750) & Sigmoid (0.6053) & GELU (0.8494) & ReLU (6.49 s)\\
+Home Credit Default Risk & ELiSH (0.8231) & Mish (0.6992) & Centered Softplus (0.3859) & Centered Softplus (0.4889) & Sigmoid (0.7769) & SELU (10.23 s)\\
+\rowcolor{palebrown}Iris & Centered Softplus (0.8261) & Centered Softplus (0.8889) & Centered Softplus (0.8333) & SELU-Snake (0.8307) & X2-Swish (0.9778) & Sigmoid (0.22 s)\\
+Otto Group Product Classification & Tanh (0.7168) & Tanh (0.7193) & Tanh (0.6891) & Tanh (0.7004) & Tanh (0.9398) & Mish (3.48 s)\\
+\rowcolor{palebrown}Santander Customer Transaction & Tanh (0.9996) & Tanh (0.9231) & Tanh-ReLU (0.8108) & Tanh (0.8633) & GELU (0.9769) & ELiSH (0.22 s)\\
+Wine Quality & ReLU (0.7333) & ReLU (0.7540) & Sigmoid (1.0000) & ReLU (0.7480) & ReLU (0.8221) & Sigmoid (0.65 s)\\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Datasets Result Information}
+All datasets were verified through the presentation of their information in the form of Tables ~\ref{tab:results-adult-income}--\ref{tab:results-wine-quality}. Because each of the tables is a single column IEEE table, the views can be made independently by using the two column paper format. In this way, the Tables/Columns were created with abbreviated metric labels as headings to ensure that adequate column width was available for displaying the results therein.
+
+\begin{table}[!htbp]
+\caption{Verified Results On Adult Income - Best Rows For Each Column Marked; The Timing Values Are Arranged From Lowest To Greatest.}
+\label{tab:results-adult-income}
+\centering
+\tiny
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{0.92}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\rowcolor{darkbrown}\color{white}\textbf{Activation} & \color{white}\textbf{Acc.} & \color{white}\textbf{Prec.} & \color{white}\textbf{Rec.} & \color{white}\textbf{F1} & \color{white}\textbf{Area} & \color{white}\textbf{Time}\\
+\toprule
+\rowcolor{palebrown}GELU & 0.8646 & 0.7678 & 0.6224 & 0.6875 & 0.9186 & 41.97\\
+Swish & 0.8643 & 0.7641 & 0.6264 & 0.6884 & 0.9185 & 48.40\\
+\rowcolor{palebrown}Mish & 0.8643 & 0.7612 & 0.6309 & 0.6900 & 0.9186 & 42.42\\
+ELU & 0.8623 & 0.7719 & 0.6024 & 0.6767 & 0.9185 & 43.79\\
+\rowcolor{palebrown}ReLU & \cellcolor{bestbrown}\textbf{0.8653} & 0.7623 & 0.6349 & 0.6928 & 0.9183 & 42.00\\
+Sigmoid & 0.8645 & 0.7493 & \cellcolor{bestbrown}\textbf{0.6515} & \cellcolor{bestbrown}\textbf{0.6970} & \cellcolor{bestbrown}\textbf{0.9188} & 42.51\\
+\rowcolor{palebrown}Tanh & 0.8622 & 0.7411 & \cellcolor{bestbrown}\textbf{0.6515} & 0.6934 & 0.9184 & 41.71\\
+Leaky ReLU & 0.8639 & 0.7607 & 0.6292 & 0.6887 & 0.9183 & 41.49\\
+\rowcolor{palebrown}Tanh-ReLU & 0.8619 & 0.7687 & 0.6047 & 0.6769 & 0.9177 & 47.18\\
+ELiSH & \cellcolor{bestbrown}\textbf{0.8653} & 0.7697 & 0.6235 & 0.6889 & 0.9186 & 69.52\\
+\rowcolor{palebrown}SELU & 0.8622 & 0.7414 & 0.6509 & 0.6932 & 0.9177 & 42.35\\
+X2-Swish & 0.8628 & 0.7656 & 0.6149 & 0.6821 & 0.9182 & 72.55\\
+\rowcolor{palebrown}SELU-Snake & 0.8587 & 0.7292 & \cellcolor{bestbrown}\textbf{0.6515} & 0.6882 & 0.9170 & 60.84\\
+SELU-Mish & 0.8627 & 0.7465 & 0.6452 & 0.6922 & 0.9184 & 62.89\\
+\rowcolor{palebrown}Centered Softplus & 0.8615 & \cellcolor{bestbrown}\textbf{0.7737} & 0.5950 & 0.6727 & 0.9182 & \cellcolor{bestbrown}\textbf{39.65}\\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Experimental Results On Bank Marketing: Highlighted Values Are Highest Per Column, The More Time, The Lower The Value}
+\label{tab:results-bank-marketing}
+\centering
+\tiny
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{0.92}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\rowcolor{darkbrown}\color{white}\textbf{Activation} & \color{white}\textbf{Acc.} & \color{white}\textbf{Prec.} & \color{white}\textbf{Rec.} & \color{white}\textbf{F1} & \color{white}\textbf{Area} & \color{white}\textbf{Time}\\
+\toprule
+\rowcolor{palebrown}GELU & \cellcolor{bestbrown}\textbf{0.9127} & 0.6549 & 0.5359 & 0.5895 & \cellcolor{bestbrown}\textbf{0.9335} & 38.29\\
+Swish & 0.9118 & 0.6521 & 0.5271 & 0.5830 & 0.9327 & 43.47\\
+\rowcolor{palebrown}Mish & 0.9117 & 0.6516 & 0.5259 & 0.5820 & 0.9330 & 37.51\\
+ELU & 0.9089 & 0.6466 & 0.4868 & 0.5554 & 0.9291 & 38.08\\
+\rowcolor{palebrown}ReLU & 0.9104 & 0.6297 & 0.5662 & 0.5963 & 0.9328 & 37.15\\
+Sigmoid & 0.9046 & 0.6420 & 0.4161 & 0.5050 & 0.9169 & 36.55\\
+\rowcolor{palebrown}Tanh & 0.9090 & \cellcolor{bestbrown}\textbf{0.6705} & 0.4363 & 0.5286 & 0.9297 & 45.41\\
+Leaky ReLU & 0.9099 & 0.6260 & \cellcolor{bestbrown}\textbf{0.5700} & \cellcolor{bestbrown}\textbf{0.5967} & 0.9330 & 43.07\\
+\rowcolor{palebrown}Tanh-ReLU & 0.9077 & 0.6432 & 0.4729 & 0.5451 & 0.9291 & 41.71\\
+ELiSH & 0.9121 & 0.6541 & 0.5271 & 0.5838 & 0.9331 & 63.01\\
+\rowcolor{palebrown}SELU & 0.9043 & 0.6434 & 0.4073 & 0.4988 & 0.9239 & 37.52\\
+X2-Swish & 0.9089 & 0.6516 & 0.4741 & 0.5489 & 0.9302 & 91.08\\
+\rowcolor{palebrown}SELU-Snake & 0.9084 & 0.6396 & 0.4968 & 0.5593 & 0.9258 & 58.59\\
+SELU-Mish & 0.9046 & 0.6415 & 0.4174 & 0.5057 & 0.9222 & 56.49\\
+\rowcolor{palebrown}Centered Softplus & 0.9081 & 0.6568 & 0.4489 & 0.5333 & 0.9281 & \cellcolor{bestbrown}\textbf{35.78}\\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Experimental Results On Breast Cancer Wisconsin: Highlighted Values Highest In Each Column; Again The More Time The Lower The Value}
+\label{tab:results-breast-cancer-wisconsin}
+\centering
+\tiny
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{0.92}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\rowcolor{darkbrown}\color{white}\textbf{Activation} & \color{white}\textbf{Acc.} & \color{white}\textbf{Prec.} & \color{white}\textbf{Rec.} & \color{white}\textbf{F1} & \color{white}\textbf{Area} & \color{white}\textbf{Time}\\
+\toprule
+\rowcolor{palebrown}GELU & 0.9767 & \cellcolor{bestbrown}\textbf{1.0000} & 0.9375 & 0.9677 & \cellcolor{bestbrown}\textbf{1.0000} & 0.43\\
+Swish & 0.9419 & \cellcolor{bestbrown}\textbf{1.0000} & 0.8438 & 0.9153 & 0.9983 & 0.23\\
+\rowcolor{palebrown}Mish & \cellcolor{bestbrown}\textbf{0.9884} & \cellcolor{bestbrown}\textbf{1.0000} & \cellcolor{bestbrown}\textbf{0.9688} & \cellcolor{bestbrown}\textbf{0.9841} & \cellcolor{bestbrown}\textbf{1.0000} & 0.47\\
+ELU & \cellcolor{bestbrown}\textbf{0.9884} & \cellcolor{bestbrown}\textbf{1.0000} & \cellcolor{bestbrown}\textbf{0.9688} & \cellcolor{bestbrown}\textbf{0.9841} & \cellcolor{bestbrown}\textbf{1.0000} & 0.40\\
+\rowcolor{palebrown}ReLU & 0.9767 & \cellcolor{bestbrown}\textbf{1.0000} & 0.9375 & 0.9677 & \cellcolor{bestbrown}\textbf{1.0000} & 0.48\\
+Sigmoid & 0.6279 & 0.0000 & 0.0000 & 0.0000 & 0.9988 & 0.55\\
+\rowcolor{palebrown}Tanh & \cellcolor{bestbrown}\textbf{0.9884} & \cellcolor{bestbrown}\textbf{1.0000} & \cellcolor{bestbrown}\textbf{0.9688} & \cellcolor{bestbrown}\textbf{0.9841} & \cellcolor{bestbrown}\textbf{1.0000} & 0.39\\
+Leaky ReLU & 0.9767 & \cellcolor{bestbrown}\textbf{1.0000} & 0.9375 & 0.9677 & \cellcolor{bestbrown}\textbf{1.0000} & 0.45\\
+\rowcolor{palebrown}Tanh-ReLU & \cellcolor{bestbrown}\textbf{0.9884} & \cellcolor{bestbrown}\textbf{1.0000} & \cellcolor{bestbrown}\textbf{0.9688} & \cellcolor{bestbrown}\textbf{0.9841} & \cellcolor{bestbrown}\textbf{1.0000} & 0.40\\
+ELiSH & 0.9767 & \cellcolor{bestbrown}\textbf{1.0000} & 0.9375 & 0.9677 & \cellcolor{bestbrown}\textbf{1.0000} & 0.69\\
+\rowcolor{palebrown}SELU & \cellcolor{bestbrown}\textbf{0.9884} & \cellcolor{bestbrown}\textbf{1.0000} & \cellcolor{bestbrown}\textbf{0.9688} & \cellcolor{bestbrown}\textbf{0.9841} & \cellcolor{bestbrown}\textbf{1.0000} & 0.32\\
+X2-Swish & 0.8256 & \cellcolor{bestbrown}\textbf{1.0000} & 0.5312 & 0.6939 & 0.9988 & 0.44\\
+\rowcolor{palebrown}SELU-Snake & \cellcolor{bestbrown}\textbf{0.9884} & \cellcolor{bestbrown}\textbf{1.0000} & \cellcolor{bestbrown}\textbf{0.9688} & \cellcolor{bestbrown}\textbf{0.9841} & \cellcolor{bestbrown}\textbf{1.0000} & 0.33\\
+SELU-Mish & 0.9767 & \cellcolor{bestbrown}\textbf{1.0000} & 0.9375 & 0.9677 & \cellcolor{bestbrown}\textbf{1.0000} & 0.37\\
+\rowcolor{palebrown}Centered Softplus & 0.9419 & \cellcolor{bestbrown}\textbf{1.0000} & 0.8438 & 0.9153 & 0.9983 & \cellcolor{bestbrown}\textbf{0.20}\\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Credit card default verified experiment result. Highlighted indicates the best value in each column. Time is weighted to have the smallest value.}
+\label{tab:results-credit-card-default}
+\centering
+\tiny
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{0.92}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\rowcolor{darkbrown}\color{white}\textbf{Activation} & \color{white}\textbf{Acc.} & \color{white}\textbf{Prec.} & \color{white}\textbf{Rec.} & \color{white}\textbf{F1} & \color{white}\textbf{Area} & \color{white}\textbf{Time}\\
+\toprule
+\rowcolor{palebrown}GELU & 0.8220 & 0.6948 & 0.3477 & 0.4635 & 0.7743 & 13.10\\
+Swish & 0.8209 & 0.6747 & 0.3668 & 0.4753 & 0.7745 & 19.86\\
+\rowcolor{palebrown}Mish & 0.8216 & \cellcolor{bestbrown}\textbf{0.6992} & 0.3387 & 0.4563 & 0.7748 & 12.78\\
+ELU & 0.8211 & 0.6779 & 0.3638 & 0.4735 & 0.7759 & 18.61\\
+\rowcolor{palebrown}ReLU & 0.8229 & 0.6949 & 0.3548 & 0.4697 & 0.7758 & 20.66\\
+Sigmoid & 0.8218 & 0.6811 & 0.3648 & 0.4751 & \cellcolor{bestbrown}\textbf{0.7769} & 25.23\\
+\rowcolor{palebrown}Tanh & 0.8218 & 0.6838 & 0.3608 & 0.4724 & 0.7747 & 21.28\\
+Leaky ReLU & 0.8227 & 0.6928 & 0.3558 & 0.4701 & 0.7753 & 21.45\\
+\rowcolor{palebrown}Tanh-ReLU & 0.8191 & 0.6673 & 0.3628 & 0.4701 & 0.7744 & 21.35\\
+ELiSH & \cellcolor{bestbrown}\textbf{0.8231} & 0.6986 & 0.3518 & 0.4679 & 0.7740 & 20.71\\
+\rowcolor{palebrown}SELU & 0.8204 & 0.6767 & 0.3598 & 0.4698 & 0.7659 & \cellcolor{bestbrown}\textbf{11.58}\\
+X2-Swish & 0.8193 & 0.6835 & 0.3407 & 0.4547 & 0.7721 & 59.74\\
+\rowcolor{palebrown}SELU-Snake & 0.8202 & 0.6768 & 0.3578 & 0.4681 & 0.7669 & 17.36\\
+SELU-Mish & 0.8207 & 0.6722 & 0.3688 & 0.4763 & 0.7679 & 16.70\\
+\rowcolor{palebrown}Centered Softplus & 0.8216 & 0.6667 & \cellcolor{bestbrown}\textbf{0.3859} & \cellcolor{bestbrown}\textbf{0.4889} & 0.7735 & 16.27\\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Experimental Results On Give Me Some Credit: Highlighted Values Are Best In Column; More Time = Less Valuable}
+\label{tab:results-give-me-some-credit}
+\centering
+\tiny
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{0.92}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\rowcolor{darkbrown}\color{white}\textbf{Activation} & \color{white}\textbf{Acc.} & \color{white}\textbf{Prec.} & \color{white}\textbf{Rec.} & \color{white}\textbf{F1} & \color{white}\textbf{Area} & \color{white}\textbf{Time}\\
+\toprule
+\rowcolor{palebrown}GELU & 0.8004 & 0.6885 & 0.4500 & 0.5443 & \cellcolor{bestbrown}\textbf{0.8494} & 9.48\\
+Swish & 0.8013 & 0.6862 & 0.4607 & 0.5513 & 0.8466 & 10.98\\
+\rowcolor{palebrown}Mish & 0.7994 & 0.6809 & 0.4571 & 0.5470 & 0.8494 & 9.51\\
+ELU & 0.7966 & 0.6796 & 0.4393 & 0.5336 & 0.8463 & 9.65\\
+\rowcolor{palebrown}ReLU & 0.7985 & 0.6426 & 0.5393 & 0.5864 & 0.8450 & \cellcolor{bestbrown}\textbf{6.49}\\
+Sigmoid & 0.8013 & 0.6389 & \cellcolor{bestbrown}\textbf{0.5750} & \cellcolor{bestbrown}\textbf{0.6053} & 0.8466 & 20.32\\
+\rowcolor{palebrown}Tanh & 0.8013 & 0.6882 & 0.4571 & 0.5494 & 0.8462 & 9.61\\
+Leaky ReLU & 0.8023 & 0.6564 & 0.5321 & 0.5878 & 0.8457 & 6.70\\
+\rowcolor{palebrown}Tanh-ReLU & 0.7975 & 0.6774 & 0.4500 & 0.5408 & 0.8459 & 10.43\\
+ELiSH & 0.8051 & 0.6595 & 0.5464 & 0.5977 & 0.8479 & 12.16\\
+\rowcolor{palebrown}SELU & 0.7985 & \cellcolor{bestbrown}\textbf{0.6893} & 0.4357 & 0.5339 & 0.8486 & 6.53\\
+X2-Swish & 0.7351 & 0.0000 & 0.0000 & 0.0000 & 0.8387 & 7.05\\
+\rowcolor{palebrown}SELU-Snake & 0.7985 & \cellcolor{bestbrown}\textbf{0.6893} & 0.4357 & 0.5339 & 0.8480 & 7.30\\
+SELU-Mish & \cellcolor{bestbrown}\textbf{0.8061} & 0.6582 & 0.5571 & 0.6035 & 0.8468 & 8.73\\
+\rowcolor{palebrown}Centered Softplus & 0.8013 & 0.6591 & 0.5179 & 0.5800 & 0.8443 & 12.43\\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Home credit default risk verified experiment results. Highlighted indicates the best value for each column. Time is weighted for having the smallest value(s).}
+\label{tab:results-home-credit}
+\centering
+\tiny
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{0.92}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\rowcolor{darkbrown}\color{white}\textbf{Activation} & \color{white}\textbf{Acc.} & \color{white}\textbf{Prec.} & \color{white}\textbf{Rec.} & \color{white}\textbf{F1} & \color{white}\textbf{Area} & \color{white}\textbf{Time}\\
+\toprule
+\rowcolor{palebrown}GELU & 0.8220 & 0.6948 & 0.3477 & 0.4635 & 0.7743 & 10.81\\
+Swish & 0.8209 & 0.6747 & 0.3668 & 0.4753 & 0.7745 & 17.37\\
+\rowcolor{palebrown}Mish & 0.8216 & \cellcolor{bestbrown}\textbf{0.6992} & 0.3387 & 0.4563 & 0.7748 & 10.84\\
+ELU & 0.8211 & 0.6779 & 0.3638 & 0.4735 & 0.7759 & 16.19\\
+\rowcolor{palebrown}ReLU & 0.8229 & 0.6949 & 0.3548 & 0.4697 & 0.7758 & 18.21\\
+Sigmoid & 0.8218 & 0.6811 & 0.3648 & 0.4751 & \cellcolor{bestbrown}\textbf{0.7769} & 21.31\\
+\rowcolor{palebrown}Tanh & 0.8218 & 0.6838 & 0.3608 & 0.4724 & 0.7747 & 17.59\\
+Leaky ReLU & 0.8227 & 0.6928 & 0.3558 & 0.4701 & 0.7753 & 18.38\\
+\rowcolor{palebrown}Tanh-ReLU & 0.8191 & 0.6673 & 0.3628 & 0.4701 & 0.7744 & 19.27\\
+ELiSH & \cellcolor{bestbrown}\textbf{0.8231} & 0.6986 & 0.3518 & 0.4679 & 0.7740 & 19.79\\
+\rowcolor{palebrown}SELU & 0.8204 & 0.6767 & 0.3598 & 0.4698 & 0.7659 & \cellcolor{bestbrown}\textbf{10.23}\\
+X2-Swish & 0.8193 & 0.6835 & 0.3407 & 0.4547 & 0.7721 & 40.56\\
+\rowcolor{palebrown}SELU-Snake & 0.8202 & 0.6768 & 0.3578 & 0.4681 & 0.7669 & 16.88\\
+SELU-Mish & 0.8207 & 0.6722 & 0.3688 & 0.4763 & 0.7679 & 16.21\\
+\rowcolor{palebrown}Centered Softplus & 0.8216 & 0.6667 & \cellcolor{bestbrown}\textbf{0.3859} & \cellcolor{bestbrown}\textbf{0.4889} & 0.7735 & 14.83\\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Iris verified experiment results. Highlighted indicates the best value for each column. Time is weighted for having the smallest value(s).}
+\label{tab:results-iris}
+\centering
+\tiny
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{0.92}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\rowcolor{darkbrown}\color{white}\textbf{Activation} & \color{white}\textbf{Acc.} & \color{white}\textbf{Prec.} & \color{white}\textbf{Rec.} & \color{white}\textbf{F1} & \color{white}\textbf{Area} & \color{white}\textbf{Time}\\
+\toprule
+\rowcolor{palebrown}GELU & 0.7391 & 0.8148 & 0.7500 & 0.6917 & 0.9639 & 0.37\\
+Swish & 0.7826 & 0.8472 & 0.7917 & 0.7596 & 0.9611 & 0.39\\
+\rowcolor{palebrown}Mish & \cellcolor{bestbrown}\textbf{0.8261} & \cellcolor{bestbrown}\textbf{0.8889} & \cellcolor{bestbrown}\textbf{0.8333} & 0.8222 & 0.9639 & 0.39\\
+ELU & 0.7826 & 0.8121 & 0.7917 & 0.7841 & 0.9556 & 0.46\\
+\rowcolor{palebrown}ReLU & 0.6957 & 0.7977 & 0.7083 & 0.6197 & 0.9639 & 0.35\\
+Sigmoid & 0.6522 & 0.5000 & 0.6667 & 0.5556 & 0.8861 & \cellcolor{bestbrown}\textbf{0.22}\\
+\rowcolor{palebrown}Tanh & 0.7826 & 0.8121 & 0.7917 & 0.7841 & 0.9361 & 0.49\\
+Leaky ReLU & 0.6957 & 0.7977 & 0.7083 & 0.6197 & 0.9639 & 0.39\\
+\rowcolor{palebrown}Tanh-ReLU & 0.7826 & 0.8121 & 0.7917 & 0.7841 & 0.9583 & 0.53\\
+ELiSH & 0.7826 & 0.8472 & 0.7917 & 0.7596 & 0.9611 & 0.55\\
+\rowcolor{palebrown}SELU & 0.7826 & 0.8121 & 0.7917 & 0.7841 & 0.9472 & 0.35\\
+X2-Swish & 0.7391 & 0.8148 & 0.7500 & 0.6917 & \cellcolor{bestbrown}\textbf{0.9778} & 0.43\\
+\rowcolor{palebrown}SELU-Snake & \cellcolor{bestbrown}\textbf{0.8261} & 0.8444 & \cellcolor{bestbrown}\textbf{0.8333} & \cellcolor{bestbrown}\textbf{0.8307} & 0.9417 & 0.30\\
+SELU-Mish & 0.7826 & 0.8121 & 0.7917 & 0.7841 & 0.9528 & 0.33\\
+\rowcolor{palebrown}Centered Softplus & \cellcolor{bestbrown}\textbf{0.8261} & \cellcolor{bestbrown}\textbf{0.8889} & \cellcolor{bestbrown}\textbf{0.8333} & 0.8222 & 0.9639 & 0.38\\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Wine Quality Verified Experiment Results. Highlighted indicates the best value for each column. Time is weighted for having the smallest value(s).}
+\label{tab:results-otto-group}
+\centering
+\tiny
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{0.92}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\rowcolor{darkbrown}\color{white}\textbf{Activation} & \color{white}\textbf{Acc.} & \color{white}\textbf{Prec.} & \color{white}\textbf{Rec.} & \color{white}\textbf{F1} & \color{white}\textbf{Area} & \color{white}\textbf{Time}\\
+\toprule
+\rowcolor{palebrown}GELU & 0.6756 & 0.6595 & 0.6487 & 0.6504 & 0.9218 & 3.68\\
+Swish & 0.6820 & 0.6713 & 0.6563 & 0.6540 & 0.9232 & 4.56\\
+\rowcolor{palebrown}Mish & 0.6845 & 0.6751 & 0.6572 & 0.6591 & 0.9234 & \cellcolor{bestbrown}\textbf{3.48}\\
+ELU & 0.6966 & 0.6962 & 0.6634 & 0.6715 & 0.9337 & 4.77\\
+\rowcolor{palebrown}ReLU & 0.6772 & 0.6664 & 0.6441 & 0.6471 & 0.9197 & 3.91\\
+Sigmoid & 0.6634 & 0.7043 & 0.6361 & 0.6213 & 0.9251 & 9.14\\
+\rowcolor{palebrown}Tanh & \cellcolor{bestbrown}\textbf{0.7168} & \cellcolor{bestbrown}\textbf{0.7193} & \cellcolor{bestbrown}\textbf{0.6891} & \cellcolor{bestbrown}\textbf{0.7004} & \cellcolor{bestbrown}\textbf{0.9398} & 9.01\\
+Leaky ReLU & 0.6739 & 0.6659 & 0.6416 & 0.6458 & 0.9196 & 3.78\\
+\rowcolor{palebrown}Tanh-ReLU & 0.7071 & 0.7010 & 0.6838 & 0.6847 & 0.9359 & 6.19\\
+ELiSH & 0.6691 & 0.6580 & 0.6418 & 0.6448 & 0.9206 & 5.11\\
+\rowcolor{palebrown}SELU & 0.7079 & 0.7099 & 0.6817 & 0.6909 & 0.9369 & 5.63\\
+X2-Swish & 0.6796 & 0.6773 & 0.6598 & 0.6632 & 0.9208 & 7.41\\
+\rowcolor{palebrown}SELU-Snake & 0.7087 & 0.7094 & 0.6822 & 0.6911 & 0.9369 & 8.81\\
+SELU-Mish & 0.7031 & 0.7048 & 0.6763 & 0.6844 & 0.9362 & 8.37\\
+\rowcolor{palebrown}Centered Softplus & 0.6934 & 0.6941 & 0.6619 & 0.6685 & 0.9281 & 4.84\\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Santander Customer Transactions Verified Experiment Results. Highlighted indicates the best value for each column. Time is weighted for having the smallest value(s).}
+\label{tab:results-santander-customer}
+\centering
+\tiny
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{0.92}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\rowcolor{darkbrown}\color{white}\textbf{Activation} & \color{white}\textbf{Acc.} & \color{white}\textbf{Prec.} & \color{white}\textbf{Rec.} & \color{white}\textbf{F1} & \color{white}\textbf{Area} & \color{white}\textbf{Time}\\
+\toprule
+\rowcolor{palebrown}GELU & 0.9994 & 0.9167 & 0.7432 & 0.8209 & \cellcolor{bestbrown}\textbf{0.9769} & 123.78\\
+Swish & 0.9994 & 0.8615 & 0.7568 & 0.8058 & 0.9747 & 108.66\\
+\rowcolor{palebrown}Mish & 0.9994 & 0.8750 & 0.7568 & 0.8116 & 0.9758 & 107.08\\
+ELU & 0.9993 & 0.8209 & 0.7432 & 0.7801 & 0.9719 & 199.40\\
+\rowcolor{palebrown}ReLU & 0.9993 & 0.7763 & 0.7973 & 0.7867 & 0.9750 & 115.74\\
+Sigmoid & 0.9993 & 0.8088 & 0.7432 & 0.7746 & 0.9676 & 118.70\\
+\rowcolor{palebrown}Tanh & \cellcolor{bestbrown}\textbf{0.9996} & \cellcolor{bestbrown}\textbf{0.9231} & \cellcolor{bestbrown}\textbf{0.8108} & \cellcolor{bestbrown}\textbf{0.8633} & 0.9707 & 191.64\\
+Leaky ReLU & 0.9993 & 0.7763 & 0.7973 & 0.7867 & 0.9745 & 98.35\\
+\rowcolor{palebrown}Tanh-ReLU & 0.9994 & 0.8451 & \cellcolor{bestbrown}\textbf{0.8108} & 0.8276 & 0.9709 & 207.30\\
+ELiSH & 0.9983 & 0.0000 & 0.0000 & 0.0000 & 0.5000 & \cellcolor{bestbrown}\textbf{0.22}\\
+\rowcolor{palebrown}SELU & 0.9994 & 0.9016 & 0.7432 & 0.8148 & 0.9700 & 139.98\\
+X2-Swish & 0.9992 & 0.7857 & 0.7432 & 0.7639 & 0.9746 & 176.52\\
+\rowcolor{palebrown}SELU-Snake & 0.9994 & 0.8889 & 0.7568 & 0.8175 & 0.9707 & 213.41\\
+SELU-Mish & 0.9994 & 0.8871 & 0.7432 & 0.8088 & 0.9702 & 211.15\\
+\rowcolor{palebrown}Centered Softplus & 0.9993 & 0.8028 & 0.7703 & 0.7862 & 0.9668 & 98.16\\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Verified experimental results on Wine Quality. Highlighted cells show the best value in each column; time favors the smallest value.}
+\label{tab:results-wine-quality}
+\centering
+\tiny
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{0.92}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\rowcolor{darkbrown}\color{white}\textbf{Activation} & \color{white}\textbf{Acc.} & \color{white}\textbf{Prec.} & \color{white}\textbf{Rec.} & \color{white}\textbf{F1} & \color{white}\textbf{Area} & \color{white}\textbf{Time}\\
+\toprule
+\rowcolor{palebrown}GELU & 0.7167 & 0.7419 & 0.7188 & 0.7302 & 0.8209 & 1.88\\
+Swish & 0.7167 & 0.7459 & 0.7109 & 0.7280 & 0.8172 & 1.92\\
+\rowcolor{palebrown}Mish & 0.7208 & 0.7521 & 0.7109 & 0.7309 & 0.8193 & 1.65\\
+ELU & 0.7167 & 0.7308 & 0.7422 & 0.7364 & 0.8138 & 1.60\\
+\rowcolor{palebrown}ReLU & \cellcolor{bestbrown}\textbf{0.7333} & \cellcolor{bestbrown}\textbf{0.7540} & 0.7422 & \cellcolor{bestbrown}\textbf{0.7480} & \cellcolor{bestbrown}\textbf{0.8221} & 1.63\\
+Sigmoid & 0.5333 & 0.5333 & \cellcolor{bestbrown}\textbf{1.0000} & 0.6957 & 0.8035 & \cellcolor{bestbrown}\textbf{0.65}\\
+\rowcolor{palebrown}Tanh & 0.7208 & 0.7521 & 0.7109 & 0.7309 & 0.8062 & 1.67\\
+Leaky ReLU & 0.7125 & 0.7438 & 0.7031 & 0.7229 & 0.8198 & 1.72\\
+\rowcolor{palebrown}Tanh-ReLU & 0.7125 & 0.7252 & 0.7422 & 0.7336 & 0.8139 & 1.82\\
+ELiSH & 0.7167 & 0.7500 & 0.7031 & 0.7258 & 0.8182 & 2.52\\
+\rowcolor{palebrown}SELU & 0.7000 & 0.7121 & 0.7344 & 0.7231 & 0.8101 & 1.65\\
+X2-Swish & 0.7167 & 0.7381 & 0.7266 & 0.7323 & 0.8202 & 2.73\\
+\rowcolor{palebrown}SELU-Snake & 0.7083 & 0.7197 & 0.7422 & 0.7308 & 0.8119 & 2.40\\
+SELU-Mish & 0.7167 & 0.7273 & 0.7500 & 0.7385 & 0.8130 & 2.24\\
+\rowcolor{palebrown}Centered Softplus & 0.7042 & 0.7280 & 0.7109 & 0.7194 & 0.8055 & 1.59\\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\fi
+
+\begin{table*}[!t]
+\caption{\rev{Three-seed comparison of the best TabM activation with tree-based baselines. Entries are mean $\pm$ standard deviation; the best TabM activation may differ between accuracy and F1.}}
+\label{tab:revised-results}
+\centering\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.05}
+{\color{red}
+\begin{tabular}{lcccccc}
+\toprule
+Dataset & Best TabM Accuracy & XGBoost Accuracy & LightGBM Accuracy & Best TabM F1 & XGBoost F1 & LightGBM F1\\
+\midrule
+Adult Income & Leaky ReLU 0.8617 $\pm$ 0.0047 & 0.8733 $\pm$ 0.0029 & 0.8708 $\pm$ 0.0023 & Swish 0.6913 $\pm$ 0.0113 & 0.7115 $\pm$ 0.0083 & 0.7068 $\pm$ 0.0057\\
+Bank Marketing & GELU 0.9101 $\pm$ 0.0015 & 0.9061 $\pm$ 0.0017 & 0.9073 $\pm$ 0.0017 & ReLU 0.5963 $\pm$ 0.0102 & 0.5476 $\pm$ 0.0038 & 0.5520 $\pm$ 0.0014\\
+Breast Cancer & SELU-Snake 0.9690 $\pm$ 0.0242 & 0.9690 $\pm$ 0.0178 & 0.9767 $\pm$ 0.0233 & SELU-Snake 0.9587 $\pm$ 0.0318 & 0.9585 $\pm$ 0.0237 & 0.9681 $\pm$ 0.0323\\
+Credit Card Default & Centered SP 0.8252 $\pm$ 0.0030 & 0.8187 $\pm$ 0.0041 & 0.8213 $\pm$ 0.0051 & Centered SP 0.4916 $\pm$ 0.0045 & 0.4708 $\pm$ 0.0157 & 0.4714 $\pm$ 0.0148\\
+Give Me Some Credit & Centered SP 0.8061 $\pm$ 0.0019 & 0.7856 $\pm$ 0.0043 & 0.7840 $\pm$ 0.0038 & Centered SP 0.5918 $\pm$ 0.0066 & 0.5595 $\pm$ 0.0061 & 0.5588 $\pm$ 0.0109\\
+Home Credit & ELiSH 0.8251 $\pm$ 0.0038 & 0.8187 $\pm$ 0.0041 & 0.8213 $\pm$ 0.0051 & Centered SP 0.4852 $\pm$ 0.0118 & 0.4708 $\pm$ 0.0157 & 0.4714 $\pm$ 0.0148\\
+Iris & SELU-Snake 0.8551 $\pm$ 0.0502 & 0.8841 $\pm$ 0.0502 & 0.9420 $\pm$ 0.0251 & SELU-Snake 0.8565 $\pm$ 0.0523 & 0.8849 $\pm$ 0.0550 & 0.9443 $\pm$ 0.0240\\
+Otto Group & Tanh 0.7036 $\pm$ 0.0054 & 0.7136 $\pm$ 0.0032 & 0.6885 $\pm$ 0.0016 & SELU 0.6851 $\pm$ 0.0020 & 0.6937 $\pm$ 0.0089 & 0.6687 $\pm$ 0.0042\\
+Santander & Tanh 0.9994 $\pm$ 0.0003 & 0.9995 $\pm$ 0.0001 & 0.9977 $\pm$ 0.0009 & Tanh 0.8258 $\pm$ 0.0912 & 0.8399 $\pm$ 0.0454 & 0.2584 $\pm$ 0.3032\\
+Wine Quality & SELU-Mish 0.7528 $\pm$ 0.0244 & 0.8042 $\pm$ 0.0110 & 0.7931 $\pm$ 0.0105 & SELU-Mish 0.7693 $\pm$ 0.0312 & 0.8152 $\pm$ 0.0107 & 0.8073 $\pm$ 0.0088\\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Discussion}
+\rev{Activation choice changes the accuracy--recall trade-off and should follow the application metric. The results do not establish that smooth, self-gated, or hybrid activations universally outperform ReLU; instead, their usefulness varies by dataset. Training time should likewise be interpreted together with predictive performance and early stopping.}
+
+
+\section{LIMITATIONS}
+\rev{Although three random seeds permit reporting variability, this remains a limited benchmark. We did not perform a multiple-comparison-corrected significance analysis, tune each baseline to exhaustion, or compare against all modern tabular models. Small datasets also yield wider uncertainty. All activation functions nevertheless use identical preprocessing and TabM hyperparameters, and the tree baselines provide an essential practical reference.}
+
+\section{Conclusion}
+\rev{We evaluated 15 activation functions in the TabM architecture on 10 tabular classification datasets. Across three seeds, no activation function was a universal default: the strongest choice depended on the dataset and the metric. XGBoost and LightGBM were competitive on several datasets, while activation-tuned TabM was stronger on others. Future work should use more seeds, corrected statistical tests, matched hyperparameter budgets, and additional tabular baselines.}
+
+
+\FloatBarrier
+
+
+\balance
+\begin{thebibliography}{00}
+\bibitem{xgboost} T. Chen and C. Guestrin, ``XGBoost: A scalable tree boosting system,'' in \emph{Proc. ACM SIGKDD Int. Conf. Knowl. Discovery Data Mining}, 2016, pp. 785--794.
+\bibitem{lightgbm} G. Ke \emph{et al.}, ``LightGBM: A highly efficient gradient boosting decision tree,'' in \emph{Advances in Neural Information Processing Systems}, 2017.
+\bibitem{catboost} L. Prokhorenkova, G. Gusev, A. Vorobev, A. V. Dorogush, and A. Gulin, ``CatBoost: Unbiased boosting with categorical features,'' in \emph{Advances in Neural Information Processing Systems}, 2018.
+\bibitem{tabnet} S. O. Arik and T. Pfister, ``TabNet: Attentive interpretable tabular learning,'' in \emph{Proc. AAAI Conf. Artificial Intelligence}, 2021.
+\bibitem{fttransformer} Y. Gorishniy, I. Rubachev, V. Khrulkov, and A. Babenko, ``Revisiting deep learning models for tabular data,'' in \emph{Advances in Neural Information Processing Systems}, 2021.
+\bibitem{batchensemble} Y. Wen, D. Tran, and J. Ba, ``BatchEnsemble: An alternative approach to efficient ensemble and lifelong learning,'' in \emph{Proc. Int. Conf. Learn. Representations}, 2020.
+\bibitem{tabm} Y. Gorishniy, A. Kotelnikov, and A. Babenko, ``TabM: Advancing tabular deep learning with parameter-efficient ensembling,'' in \emph{Proc. Int. Conf. Learn. Representations}, 2025, arXiv:2410.24210.
+\bibitem{tabpfn} N. Hollmann, S. Muller, K. Eggensperger, and F. Hutter, ``TabPFN: A transformer that solves small tabular classification problems in a second,'' in \emph{Proc. Int. Conf. Learn. Representations}, 2023.
+\bibitem{tabpfnv2} N. Hollmann \emph{et al.}, ``Accurate predictions on small data with a tabular foundation model,'' \emph{Nature}, vol. 637, pp. 319--326, 2025.
+\bibitem{tabdpt} J. Ma \emph{et al.}, ``TabDPT: Scaling tabular foundation models on real data,'' in \emph{Advances in Neural Information Processing Systems}, 2025, arXiv:2410.18164.
+\bibitem{tabicl} J. Qu, D. Holzmuller, G. Varoquaux, and M. Le Morvan, ``TabICL: A tabular foundation model for in-context learning on large data,'' in \emph{Proc. Int. Conf. Mach. Learn.}, 2025, arXiv:2502.05564.
+\bibitem{tabflex} Y. Zeng, T. Dinh, W. Kang, and A. C. Mueller, ``TabFlex: Scaling tabular learning to millions with linear attention,'' in \emph{Proc. 42nd Int. Conf. Mach. Learn.}, ser. PMLR, vol. 267, pp. 74051--74079, 2025.
+\bibitem{contexttab} M. Spinaci, M. Polewczyk, M. Schambach, and S. Thelin, ``ConTextTab: A semantics-aware tabular in-context learner,'' in \emph{Advances in Neural Information Processing Systems}, 2025, arXiv:2506.10707.
+\bibitem{tabpfn25} L. Grinsztajn \emph{et al.}, ``TabPFN-2.5: Advancing the state of the art in tabular foundation models,'' arXiv:2511.08667, 2025.
+\bibitem{realtabpfn} A. Garg, M. Ali, N. Hollmann, L. Purucker, S. Muller, and F. Hutter, ``Real-TabPFN: Improving tabular foundation models via continued pre-training with real-world data,'' arXiv:2507.03971, 2025.
+\bibitem{tabr} Y. Gorishniy, I. Rubachev, N. Kartashev, D. Shlenskii, A. Kotelnikov, and A. Babenko, ``TabR: Unlocking the power of retrieval-augmented tabular deep learning,'' in \emph{Proc. Int. Conf. Learn. Representations}, 2024, arXiv:2307.14338.
+\bibitem{activation_survey} V. Kunc and J. Klema, ``Three decades of activations: A comprehensive survey of 400 activation functions for neural networks,'' arXiv:2402.09092, 2024.
+\bibitem{gelu} D. Hendrycks and K. Gimpel, ``Gaussian error linear units,'' arXiv:1606.08415, 2016.
+\bibitem{swish} P. Ramachandran, B. Zoph, and Q. V. Le, ``Searching for activation functions,'' arXiv:1710.05941, 2017.
+\bibitem{mish} D. Misra, ``Mish: A self regularized non-monotonic activation function,'' in \emph{Proc. Brit. Mach. Vis. Conf.}, 2020, arXiv:1908.08681.
+\bibitem{elu} D.-A. Clevert, T. Unterthiner, and S. Hochreiter, ``Fast and accurate deep network learning by exponential linear units,'' in \emph{Proc. Int. Conf. Learn. Representations}, 2016, arXiv:1511.07289.
+\bibitem{selu} G. Klambauer, T. Unterthiner, A. Mayr, and S. Hochreiter, ``Self-normalizing neural networks,'' in \emph{Advances in Neural Information Processing Systems}, 2017.
+\bibitem{elish} B. Basirat and P. M. Roth, ``The quest for the golden activation function,'' arXiv:1808.00783, 2018.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,34 @@
+{
+  "dataset": "iris",
+  "dataset_display_name": "Iris",
+  "task_type": "multiclass",
+  "activation": "sigmoid",
+  "seed": 123,
+  "accuracy": 0.30434782608695654,
+  "precision": 0.10144927536231885,
+  "recall": 0.3333333333333333,
+  "f1_score": 0.15555555555555556,
+  "roc_auc": 0.8944444444444445,
+  "training_time": 0.23836479999590665,
+  "best_epoch": 2,
+  "stop_reason": "val_patience",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      7,
+      0,
+      0
+    ],
+    [
+      8,
+      0,
+      0
+    ],
+    [
+      8,
+      0,
+      0
+    ]
+  ]
+}

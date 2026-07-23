@@ -1,0 +1,27 @@
+{
+  "dataset": "bank_marketing",
+  "dataset_display_name": "Bank Marketing",
+  "task_type": "binary",
+  "activation": "selu_snake",
+  "seed": 42,
+  "accuracy": 0.9075493954585668,
+  "precision": 0.6189111747851003,
+  "recall": 0.544766708701135,
+  "f1_score": 0.579476861167002,
+  "roc_auc": 0.9254724455954031,
+  "training_time": 131.99510759999976,
+  "best_epoch": 39,
+  "stop_reason": "max_epochs",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      5723,
+      266
+    ],
+    [
+      361,
+      432
+    ]
+  ]
+}

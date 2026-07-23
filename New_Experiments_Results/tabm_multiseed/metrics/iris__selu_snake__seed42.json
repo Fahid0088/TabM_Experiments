@@ -1,0 +1,34 @@
+{
+  "dataset": "iris",
+  "dataset_display_name": "Iris",
+  "task_type": "multiclass",
+  "activation": "selu_snake",
+  "seed": 42,
+  "accuracy": 0.8260869565217391,
+  "precision": 0.8444444444444444,
+  "recall": 0.8333333333333334,
+  "f1_score": 0.8306878306878307,
+  "roc_auc": 0.9555555555555556,
+  "training_time": 0.3976425000000745,
+  "best_epoch": 7,
+  "stop_reason": "val_patience",
+  "grad_tol": 0.0001,
+  "grad_patience": 3,
+  "confusion_matrix": [
+    [
+      7,
+      0,
+      0
+    ],
+    [
+      0,
+      5,
+      3
+    ],
+    [
+      0,
+      1,
+      7
+    ]
+  ]
+}
